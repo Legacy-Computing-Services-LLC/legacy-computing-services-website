@@ -547,6 +547,24 @@
 
           window.paypal.Buttons({
             style: { layout: 'vertical', shape: 'rect', label: 'pay', height: 46 },
+            onClick(data, actions) {
+              showCheckoutStatus('', false);
+              const nameEl = document.getElementById('sfBuyerName');
+              const emailEl = document.getElementById('sfBuyerEmail');
+              const name = (nameEl?.value || '').trim();
+              const email = (emailEl?.value || '').trim();
+              if (name.length < 2) {
+                showCheckoutStatus('Please enter your name above before clicking PayPal or Venmo.', true);
+                nameEl?.focus();
+                return actions.reject();
+              }
+              if (!email.includes('@') || !email.includes('.')) {
+                showCheckoutStatus('Please enter a valid email address above before clicking PayPal or Venmo.', true);
+                emailEl?.focus();
+                return actions.reject();
+              }
+              return actions.resolve();
+            },
             async createOrder() {
               showCheckoutStatus('', false);
               const name = (document.getElementById('sfBuyerName')?.value || '').trim();

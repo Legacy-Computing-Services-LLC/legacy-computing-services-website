@@ -222,8 +222,8 @@
         Checking checkout options&hellip;
       </div>
 
-      <!-- Manual PayPal / Venmo Fallback (automatically collapsed once automated buttons load) -->
-      <details id="sfManualFallback" open class="group rounded-2xl border border-slate-800 bg-slate-950/45 overflow-hidden">
+      <!-- Manual PayPal / Venmo Fallback (only shown if automated checkout is unavailable) -->
+      <details id="sfManualFallback" class="hidden group rounded-2xl border border-slate-800 bg-slate-950/45 overflow-hidden">
         <summary class="px-5 py-3.5 cursor-pointer select-none flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors">
           <span>Prefer to send <strong class="text-cyan-300">$59.99</strong> directly via Venmo (<strong class="text-white">@LegacyBrands</strong>) or PayPal transfer?</span>
           <span class="text-slate-400 font-mono text-[11px] group-open:hidden">Show Options &#9662;</span>
@@ -261,6 +261,14 @@
           </div>
         </div>
       </details>
+
+      <!-- Team 5-Pack link (kept visible outside the hidden manual fallback) -->
+      <div class="rounded-2xl border border-slate-800/80 bg-slate-950/35 px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <span>Need licenses for multiple coaches or a whole center?</span>
+        <a href="index.html#get-access" class="font-semibold text-emerald-300 hover:text-emerald-200 transition-colors">
+          Team 5-Pack ($199.99) &rarr;
+        </a>
+      </div>
 
       <!-- Already Purchased Order Lookup -->
       <details class="group rounded-2xl border border-slate-800/80 bg-slate-950/35 overflow-hidden">
@@ -468,13 +476,20 @@
         if (loadingEl) loadingEl.classList.add('hidden');
         const stripeReady = Boolean(res.ok && cfg.stripe_enabled);
         const paypalReady = Boolean(res.ok && cfg.enabled && cfg.client_id);
+        const fallbackDetails = document.getElementById('sfManualFallback');
         if (!stripeReady && !paypalReady) {
+          if (fallbackDetails) {
+            fallbackDetails.classList.remove('hidden');
+            fallbackDetails.open = true;
+          }
           return;
         }
 
         instantBox?.classList.remove('hidden');
-        const fallbackDetails = document.getElementById('sfManualFallback');
-        if (fallbackDetails) fallbackDetails.open = false;
+        if (fallbackDetails) {
+          fallbackDetails.classList.add('hidden');
+          fallbackDetails.open = false;
+        }
 
         if (stripeReady && stripeWrap && stripeBtn) {
           stripeWrap.classList.remove('hidden');
@@ -521,7 +536,7 @@
           await new Promise((resolve, reject) => {
             if (window.paypal && typeof window.paypal.Buttons === 'function') return resolve();
             const s = document.createElement('script');
-            s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(cfg.client_id)}&currency=USD&intent=capture&enable-funding=venmo,card`;
+            s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(cfg.client_id)}&currency=USD&intent=capture&enable-funding=venmo&disable-funding=card,paylater`;
             s.async = true;
             s.onload = () => resolve();
             s.onerror = () => reject(new Error('PayPal SDK unavailable'));
@@ -587,12 +602,22 @@
             },
             onError(err) {
               if (err && (err.message === 'Name required' || err.message === 'Email required')) return;
+              const fallbackDetails = document.getElementById('sfManualFallback');
+              if (fallbackDetails) {
+                fallbackDetails.classList.remove('hidden');
+                fallbackDetails.open = true;
+              }
               showCheckoutStatus((err && err.message) || 'Checkout could not be completed. You can also pay via PayPal or Venmo below.', true);
             },
           }).render('#sfPaypalButtons');
         }
       } catch {
         if (loadingEl) loadingEl.classList.add('hidden');
+        const fallbackDetails = document.getElementById('sfManualFallback');
+        if (fallbackDetails) {
+          fallbackDetails.classList.remove('hidden');
+          fallbackDetails.open = true;
+        }
       }
     })();
   </script>

@@ -1,6 +1,6 @@
 /**
  * Unified Customer Account API handlers for Legacy Computing Services LLC
- * and its family of brands (Legacy Bowling Academy, Sera, OwnLedger, SignumForm,
+ * and its family of brands (Legacy Bowling Academy, Sera, SignumLedger, SignumForm,
  * Prism Bowling, Legacy Creations).
  *
  * Security model:
@@ -40,8 +40,8 @@ const BRAND_META = {
     portalUrl: 'https://legacycomputingservices.com/account/',
   },
   ownledger: {
-    name: 'OwnLedger by Legacy Computing',
-    fromName: 'OwnLedger — Legacy Computing Services',
+    name: 'SignumLedger by Legacy Computing',
+    fromName: 'SignumLedger — Legacy Computing Services',
     portalUrl: 'https://legacycomputingservices.com/account/',
   },
   speculum: {

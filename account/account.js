@@ -179,8 +179,8 @@
         {
           id: 'demo-ol',
           sku: 'ownledger_personal',
-          productName: 'OwnLedger Personal',
-          brand: 'OwnLedger by Legacy Computing',
+          productName: 'SignumLedger Personal',
+          brand: 'SignumLedger by Legacy Computing',
           tier: 'Lifetime',
           seats: 1,
           licenseKey: 'OLPER-SAMPLE-DEMO-KEY-ONLY-NOT-VALID',
@@ -189,7 +189,7 @@
           orderRef: 'PAYPAL-DEMO-OL01',
           amountUsd: 39.99,
           currency: 'USD',
-          downloadUrl: 'https://legacycomputingservices.com/ownledger/',
+          downloadUrl: 'https://legacycomputingservices.com/signumledger/',
           purchasedAt: '2026-10-02T17:12:00Z',
           expiresAt: '',
         },
@@ -378,9 +378,9 @@
         {
           id: 'tl-5',
           brand: 'software',
-          brandLabel: 'OwnLedger by Legacy Computing',
+          brandLabel: 'SignumLedger by Legacy Computing',
           type: 'license',
-          title: 'OwnLedger Personal (Lifetime)',
+          title: 'SignumLedger Personal (Lifetime)',
           summary: 'Software license active',
           status: 'active',
           date: '2026-10-02T17:12:00Z',
@@ -791,7 +791,7 @@
       panel.appendChild(
         emptyState(
           'No software licenses found',
-          'Purchases of Sera, OwnLedger, SignumForm, or Prism made with this email will appear here automatically.',
+          'Purchases of Sera, SignumLedger, SignumForm, or Prism made with this email will appear here automatically.',
           'https://legacycomputingservices.com/#software',
           'Browse Legacy Software'
         )

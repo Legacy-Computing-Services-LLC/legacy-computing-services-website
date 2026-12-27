@@ -1110,6 +1110,22 @@
     }
   }
 
+  function isAllowedStoreUrl(raw) {
+    try {
+      const parsed = new URL(String(raw || ""));
+      return (
+        parsed.protocol === "https:" &&
+        (parsed.hostname === "apps.apple.com" ||
+          parsed.hostname === "chromewebstore.google.com") &&
+        !parsed.port &&
+        !parsed.username &&
+        !parsed.password
+      );
+    } catch {
+      return false;
+    }
+  }
+
   function detectVisitorPlatform() {
     const ua = (navigator.userAgent || "").toLowerCase();
     if (ua.includes("macintosh") || ua.includes("mac os x")) return "macArm64";
@@ -1131,8 +1147,9 @@
     const footerVer = document.getElementById("footer-version");
     if (!grid) return;
 
-    const version = String((release && release.version) || SITE_CONFIG.buildVersion || "1.0.10");
+    const version = String((release && release.version) || SITE_CONFIG.buildVersion || "1.0.19");
     const dl = (release && release.downloads) || {};
+    const siteDl = SITE_CONFIG.downloads || {};
     const pVers = (release && release.platformVersions) || {};
     const hashes = (release && release.sha256) || {};
     const detected = detectVisitorPlatform();
@@ -1172,6 +1189,28 @@
         sha: hashes.winSetup || "",
       },
       {
+        key: "iosAppStore",
+        title: "iPhone & iPad (iOS)",
+        subtitle: "iOS 17+ · AutoFill, Passkeys & 2FA",
+        buttonLabel: "Get on App Store",
+        url: isAllowedStoreUrl(siteDl.iosAppStore) ? siteDl.iosAppStore : "",
+        ver: "",
+        badgeOverride: "Live · App Store",
+        metaNote: "Approved and live on Apple App Store",
+        sha: "",
+      },
+      {
+        key: "chromeWebStore",
+        title: "Chrome Extension",
+        subtitle: "Chrome, Brave & Chromium browsers",
+        buttonLabel: "Add to Chrome",
+        url: isAllowedStoreUrl(siteDl.chromeWebStore) ? siteDl.chromeWebStore : "",
+        ver: "",
+        badgeOverride: "Live · Web Store",
+        metaNote: "Auto-connects with Sera Desktop",
+        sha: "",
+      },
+      {
         key: "winArm64",
         title: "Windows on ARM",
         subtitle: "Surface / Snapdragon PCs (.exe)",
@@ -1192,7 +1231,9 @@
       head.appendChild(titleWrap);
 
       if (c.url) {
-        const badgeText = detected === c.key ? `v${c.ver} · Your OS` : `v${c.ver}`;
+        const badgeText =
+          c.badgeOverride ||
+          (detected === c.key ? `v${c.ver} · Your OS` : `v${c.ver}`);
         head.appendChild(el("span", "download-status-pill is-live", badgeText));
       } else {
         head.appendChild(el("span", "download-status-pill is-pending", "Coming Soon"));
@@ -1203,6 +1244,7 @@
       if (c.url) {
         const a = el("a", "btn btn-primary download-btn", c.buttonLabel);
         a.href = c.url;
+        if (c.badgeOverride) a.target = "_blank";
         a.setAttribute("rel", "noopener noreferrer");
         foot.appendChild(a);
       } else {
@@ -1216,6 +1258,8 @@
         const shaEl = el("p", "download-sha mono", `SHA-256: ${String(c.sha)}`);
         shaEl.style.wordBreak = "break-all";
         foot.appendChild(shaEl);
+      } else if (c.metaNote) {
+        foot.appendChild(el("p", "download-sha mono", c.metaNote));
       } else if (!c.url) {
         foot.appendChild(el("p", "download-sha mono", "Publishes automatically once uploaded"));
       }
@@ -1227,7 +1271,7 @@
 
   function initLiveDownloads() {
     const fallback = {
-      version: SITE_CONFIG.buildVersion || "1.0.10",
+      version: SITE_CONFIG.buildVersion || "1.0.19",
       downloads: SITE_CONFIG.downloads || {},
       platformVersions: {},
       sha256: {},

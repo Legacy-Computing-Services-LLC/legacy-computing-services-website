@@ -13,14 +13,16 @@ window.SERA_SITE_DATA = {
     companyName: "Legacy Computing Services LLC",
     companyUrl: "https://legacycomputingservices.com",
     companyLocation: "Bel Air, Maryland",
-    buildVersion: "1.0.10",
+    buildVersion: "1.0.19",
     stagingMode: false,
-    stagingLabel: "Desktop Release Live",
+    stagingLabel: "Live Release",
     releaseManifestUrl: "https://downloads.legacycomputingservices.com/sera/manifest.json",
     downloads: {
-      macArm64: "https://downloads.legacycomputingservices.com/sera/v1.0.10/Sera_1.0.10_aarch64.dmg",
-      winSetup: "https://downloads.legacycomputingservices.com/sera/v1.0.10/Sera_1.0.10_x64-setup.exe",
+      macArm64: "https://downloads.legacycomputingservices.com/sera/v1.0.19/Sera_1.0.19_aarch64.dmg",
+      winSetup: "https://downloads.legacycomputingservices.com/sera/v1.0.19/Sera_1.0.19_x64-setup.exe",
       winArm64: "",
+      iosAppStore: "https://apps.apple.com/us/app/id6849968017",
+      chromeWebStore: "https://chromewebstore.google.com/detail/kmfenpieacdcijfjlmannldagjkomalc",
     },
     siteUrl: "https://legacycomputingservices.com/sera/",
     contactEmail: "scott@legacycomputingservices.com",
@@ -167,7 +169,7 @@ window.SERA_SITE_DATA = {
       },
     ],
     privateNote:
-      "Items marked Keep Private use a separate personal lock that is never shared with Legacy Contacts — not even after emergency access is approved.",
+      "Items marked Exclude from Legacy (like work or client logins) stay strictly in My Space and are left out of your family's Legacy checklist.",
   },
 
   PRIVACY_PROMISES: [
@@ -240,18 +242,19 @@ window.SERA_SITE_DATA = {
     {
       id: "smb",
       name: "SMB / Business",
-      price: "$40",
+      price: "$60",
       period: "/user/yr",
-      tagline: "Shared Team Spaces built for businesses—clean roles, no personal Legacy clutter.",
+      tagline: "Shared Team Spaces with an Admin Center, enforced policies, and audit logs.",
       highlighted: false,
       mspNote: "Included at $0 with Legacy Computing Services Managed IT",
       legacyIncluded: false,
       legacyLabel: "Not included",
       legacyDetail: "Built around shared Team Spaces & business permissions.",
       features: [
-        "Seat-based annual licensing ($40/user/yr)",
-        "Unlimited Team Spaces & Owner / Admin / Member roles",
-        "Easy offboarding when someone leaves the team",
+        "Seat-based annual licensing ($60/user/yr)",
+        "Dedicated Admin Center with Owner / Admin / Member role guide",
+        "Enforced Security Policies & immutable Audit Log (CSV/JSON export)",
+        "Team Security Dashboard & guided Offboarding Checklist",
         "Private locks per team, separate from personal accounts & 30-day Trash",
       ],
       ctaLabel: "Ask About Team / Managed IT",
@@ -262,30 +265,57 @@ window.SERA_SITE_DATA = {
   PLATFORMS: [
     {
       name: "Windows & Mac Desktop",
-      status: "Live · v1.0.10",
+      status: "Live · v1.0.19",
       statusKind: "built",
-      target: "Windows 10/11 & macOS (Apple Silicon)",
+      target: "Windows 10/11 & macOS (Apple Silicon · Notarized)",
       summary:
-        "Dedicated desktop apps with Windows Hello and Touch ID unlock, drag-and-drop Spaces, collapsible sidebar, local Smart Organize, and Password Rotation Reminders.",
+        "Dedicated desktop apps with Windows Hello & Touch ID unlock, SMB Admin Center, auto-detected payment card brands, drag-and-drop Spaces, and automatic browser extension pairing.",
       highlight: "Native Windows & Mac · Auto-updating",
     },
     {
-      name: "Browser Extension",
-      status: "Live · v1.0.10",
+      name: "iPhone & iPad (iOS)",
+      status: "Live · App Store",
       statusKind: "built",
-      target: "Chrome, Edge & Brave",
+      target: "iOS 17+ · System AutoFill, Passkeys & 2FA",
       summary:
-        "Fills logins only when you click, remembers which sign-in button (Google, Apple, Microsoft) you used, handles two-step pages smoothly, unlocks with your Desktop app, and blocks unsafe sites.",
-      highlight: "Click-only autofill · Protected menu",
+        "Approved and live on the Apple App Store with Face ID unlock, built-in Authenticator, synced passkeys, full editing, SMB Admin Center, and 1-tap QR pairing.",
+      highlight: "Available now on the App Store",
     },
     {
-      name: "iPhone & iPad (iOS)",
-      status: "TestFlight",
-      statusKind: "ready",
-      target: "iOS 17+ with System AutoFill",
+      name: "Chrome Extension",
+      status: "Live · Chrome Web Store",
+      statusKind: "built",
+      target: "Chrome, Brave & Chromium",
       summary:
-        "Native iPhone & iPad app with Face ID unlock, built-in Codes (Authenticator) tab, quick-copy swipe actions, Remember SSO badges, and 1-tap QR pairing with your computer.",
-      highlight: "Native iOS app + AutoFill",
+        "One-click install from the Chrome Web Store. Fills passwords, synced passkeys, and 6-digit 2FA codes inside a walled-off menu, and unlocks automatically with Sera Desktop.",
+      highlight: "Live on Chrome Web Store",
+    },
+    {
+      name: "Safari Extension (macOS)",
+      status: "Live · Bundled in Mac",
+      statusKind: "built",
+      target: "macOS Safari",
+      summary:
+        "Signed, notarized, and bundled directly inside the macOS v1.0.19 installer — no separate download required.",
+      highlight: "Included with macOS v1.0.19",
+    },
+    {
+      name: "Firefox Add-ons (AMO)",
+      status: "In Review",
+      statusKind: "ready",
+      target: "Firefox 142+ (Desktop)",
+      summary:
+        "Passed Mozilla's automated validation with zero errors and submitted with full source code for reviewer sign-off.",
+      highlight: "Pending Mozilla approval",
+    },
+    {
+      name: "Microsoft Edge Add-ons",
+      status: "Coming Soon",
+      statusKind: "planned",
+      target: "Microsoft Edge (Chromium)",
+      summary:
+        "Registered under Legacy Computing Services LLC — ready to publish as soon as Microsoft completes company verification.",
+      highlight: "Waiting on Microsoft vetting",
     },
     {
       name: "Self-Hosted Option",
@@ -296,40 +326,31 @@ window.SERA_SITE_DATA = {
         "Prefer to keep your family's sync server under your own roof? Run SERA on your own hardware using our ready-made self-hosting setup.",
       highlight: "Full control of your data",
     },
-    {
-      name: "Safari, Android & Linux",
-      status: "In Progress / Planned",
-      statusKind: "planned",
-      target: "Safari · Android · Chromebooks",
-      summary:
-        "A native Safari extension is in active development, with an Android app and standalone extension support for Chromebooks and Linux planned next.",
-      highlight: "Same private vault, no extra setup",
-    },
   ],
 
   ROADMAP_PHASES: [
     {
       phase: "Phase I",
-      label: "Completed · Core & Desktop",
+      label: "Completed · Desktop & Core Vault",
       state: "complete",
       items: [
-        "Two-key vault where your password and Backup Card never leave your device",
-        "Windows & macOS Desktop apps (v1.0.10) with Windows Hello & Touch ID",
-        "Browser extension for Chrome, Edge & Brave with Remember SSO & Desktop unlock",
-        "Spaces with drag-and-drop, Move to…, collapsible sidebar & local Smart Organize",
+        "Windows & notarized macOS Desktop apps (v1.0.19) with Windows Hello & Touch ID",
+        "Bundled macOS Safari extension + automatic Chrome/Firefox desktop unlock",
+        "Live Stripe billing ($20 / $40 / $60 per user/yr), MD sales tax & self-serve Billing Portal",
+        "SMB Admin Center, Role Guide, Security Policies, Audit Log & Offboarding Checklist",
+        "Synced WebAuthn passkeys, automatic 2FA code fill & auto-detected payment card brands",
         "Sera Legacy Mode, self-destructing links, Travel Mode & Rotation Reminders",
-        "Hands-on security scans & fixes across desktop, extension & sync rules",
       ],
     },
     {
       phase: "Phase II",
-      label: "In Progress · Mobile & Launch Polish",
+      label: "Live Now · Mobile & Browser Stores",
       state: "current",
       items: [
-        "iPhone & iPad TestFlight (built-in Codes tab, AutoFill & 1-tap QR pairing)",
-        "Safari extension for macOS & iOS",
-        "Official Apple notarization & Windows publisher signing (removes first-run warnings)",
-        "Self-serve checkout & customer portal licensing",
+        "iPhone & iPad app live on the Apple App Store (v1.0.6 update queued)",
+        "Chrome Web Store extension live with one-click install",
+        "Firefox Add-ons (AMO) submitted (0 validator errors) — pending review",
+        "Edge Add-ons registered — waiting on Microsoft company vetting",
       ],
     },
     {
@@ -337,9 +358,9 @@ window.SERA_SITE_DATA = {
       label: "Planned Next",
       state: "planned",
       items: [
-        "Public App Store release for iOS & Mac native AutoFill",
-        "Android app & Windows 11 passkey support",
-        "Chrome Web Store listing for one-click extension install",
+        "Microsoft Azure Artifact Signing for Windows installers (removes SmartScreen prompt)",
+        "Windows 11 & macOS OS-native system Passkey Providers",
+        "Android app & Windows on ARM installer",
         "Independent third-party security review",
       ],
     },
@@ -380,7 +401,7 @@ window.SERA_SITE_DATA = {
       id: "faq-legacy",
       question: "If I set up Sera Legacy, can my family see everything right away?",
       answer:
-        "No. You pick a 7-, 14-, or 30-day waiting period so you can cancel any request you didn't expect. Even after access is approved, anything you marked Keep Private stays behind a separate lock that Legacy Contacts can never open.",
+        "No. You pick a 7-, 14-, or 30-day waiting period so you can cancel any request you didn't expect. Anything you mark Exclude from Legacy (like work or client logins) is also left out of your family's Legacy checklist.",
     },
     {
       id: "faq-extension",
@@ -392,7 +413,7 @@ window.SERA_SITE_DATA = {
       id: "faq-status",
       question: "Can I try SERA today?",
       answer:
-        "Yes. Windows and Mac (Apple Silicon) desktop apps and the browser extension are ready in the Downloads section above, and the iPhone app is rolling out in TestFlight. We're finishing official Apple notarization, Windows publisher signing, and self-serve checkout before opening the doors wide.",
+        "Yes! Windows & notarized Mac desktop apps (v1.0.19 with bundled Safari extension), the iPhone & iPad app on the Apple App Store, and the Chrome Web Store extension are all live today with a 14-day free trial. Firefox is pending Mozilla review, and Edge + Windows publisher signing are waiting on Microsoft verification.",
     },
   ],
 };

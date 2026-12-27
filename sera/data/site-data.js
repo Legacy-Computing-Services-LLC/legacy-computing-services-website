@@ -356,7 +356,7 @@ window.SERA_SITE_DATA = {
       id: "faq-why",
       question: "Why build SERA when other password managers already exist?",
       answer:
-        "Most password managers have gotten clunky and bloated with pop-ups, upsells, and features people never asked for. We could bore you with buzzwords about state-of-the-art encryption and security by design—and yes, a Certified Ethical Hacker leads the build with hands-on code scans at every major milestone. But the honest truth is simpler: we use SERA ourselves every day. We built it, we know how it works, and we wouldn't put our own families' passwords in it if we didn't trust it completely.",
+        "Most password managers got bloated with pop-ups, upsells, and features nobody asked for. A Certified Ethical Hacker leads the build with hands-on code checks at every major release, but the honest reason we built SERA is simpler: we use it ourselves every day, and we wouldn't trust our own families' passwords to it if we didn't.",
     },
     {
       id: "faq-pricing",

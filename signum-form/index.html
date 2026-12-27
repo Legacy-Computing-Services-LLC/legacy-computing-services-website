@@ -47,13 +47,13 @@
     }
   </script>
 
-  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS (compiled static bundle) -->
-  <link rel="stylesheet" href="../assets/css/tailwind.css?v=1" />
+  <link rel="stylesheet" href="../assets/css/tailwind.css?v=3" />
 
   <!-- SignumForm Release & Checkout Config
        Leave URLs blank until the installers are uploaded to Cloudflare R2
@@ -79,21 +79,13 @@
       overflow-x: clip;
     }
     .bg-cyber-matrix {
-      background-color: #0B131E;
-      background-image:
-        radial-gradient(circle at 78% 18%, rgba(24, 162, 214, 0.18), transparent 44%),
-        radial-gradient(circle at 18% 82%, rgba(16, 185, 129, 0.10), transparent 45%),
-        linear-gradient(145deg, rgba(19, 30, 45, 0.92) 0%, rgba(11, 19, 30, 0.98) 100%),
-        linear-gradient(to right, rgba(24, 162, 214, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(24, 162, 214, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      background-color: #0D1520;
+      background-image: linear-gradient(180deg, #111C2B 0%, #0D1520 100%);
     }
     .cyber-panel {
-      background: linear-gradient(155deg, rgba(24, 37, 56, 0.9), rgba(13, 22, 34, 0.96));
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(203, 213, 225, 0.18);
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+      background-color: #131D2B;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
     }
     .cyber-panel-hover {
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
@@ -131,12 +123,12 @@
       <div class="flex h-16 sm:h-20 items-center justify-between gap-4">
         <div class="flex items-center gap-3 shrink-0">
           <a href="#top" class="flex items-center gap-3 group shrink-0">
-            <img src="assets/icon-192.png" alt="SignumForm Logo" class="h-10 w-10 sm:h-11 sm:w-11 rounded-xl object-cover shadow-cyber-cyan shrink-0 ring-1 ring-white/15" />
+            <img src="assets/icon-192.png" alt="SignumForm Logo" class="h-10 w-10 sm:h-11 sm:w-11 rounded-xl object-cover shrink-0 ring-1 ring-white/15" />
             <div class="leading-tight">
               <span class="block font-display text-base sm:text-lg font-extrabold tracking-wide text-white whitespace-nowrap">
                 SIGNUM<span class="text-cyan-400">FORM</span>
               </span>
-              <span class="block font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400 whitespace-nowrap">
+              <span class="block text-[10px] uppercase tracking-[0.1em] text-slate-400 whitespace-nowrap">
                 by Legacy Computing Services
               </span>
             </div>
@@ -149,14 +141,14 @@
           <a href="#how-it-works" class="whitespace-nowrap hover:text-cyan-400 transition-colors">How It Works</a>
           <a href="#pricing" class="whitespace-nowrap hover:text-cyan-400 transition-colors">Pricing</a>
           <a href="#faq" class="whitespace-nowrap hover:text-cyan-400 transition-colors">FAQ</a>
-          <a href="../" class="whitespace-nowrap text-slate-400 hover:text-white transition-colors font-mono text-xs">← Main Site</a>
+          <a href="../" class="whitespace-nowrap text-slate-400 hover:text-white transition-colors text-xs">← Main Site</a>
         </nav>
 
         <div class="flex items-center gap-2.5 shrink-0">
           <a href="#download" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-700 hover:border-cyan-400/60 bg-slate-900/80 text-slate-200 hover:text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
             Download Free
           </a>
-          <a href="#pricing" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm whitespace-nowrap shadow-cyber-cyan transition-all">
+          <a href="#pricing" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm whitespace-nowrap transition-all">
             Unlock Pro — $59.99
           </a>
           <button
@@ -180,7 +172,7 @@
       <a href="#how-it-works" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium">How It Works</a>
       <a href="#pricing" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium">Pricing ($59.99 Once)</a>
       <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium">FAQ</a>
-      <a href="../" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-900 hover:text-white font-mono text-xs">← Back to Legacy Computing Services</a>
+      <a href="../" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-900 hover:text-white text-xs">← Back to Legacy Computing Services</a>
       <div class="pt-2 grid grid-cols-2 gap-2">
         <a href="#download" class="mobile-nav-link py-2.5 px-3 rounded-xl border border-slate-700 text-slate-200 font-semibold text-center text-sm">Download Free</a>
         <a href="#pricing" class="mobile-nav-link py-2.5 px-3 rounded-xl bg-[#18A2D6] text-slate-950 font-bold text-center text-sm">Unlock Pro</a>
@@ -195,17 +187,17 @@
     <!-- =================================================================== -->
     <section class="relative bg-cyber-matrix border-b border-slate-800/80 overflow-hidden">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-20 text-center space-y-6">
-        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-bold uppercase tracking-[0.12em]">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase tracking-[0.12em]">
           <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
           <span>100% Offline at the Lanes</span>
           <span aria-hidden="true">·</span>
           <span class="text-white">Mac &amp; Windows Desktop</span>
           <span aria-hidden="true">·</span>
-          <span>Zero Subscriptions</span>
+          <span>No Subscriptions</span>
         </div>
 
         <div class="flex justify-center">
-          <img src="assets/icon-512.png" alt="SignumForm Bowling Video &amp; Form Analysis" class="h-20 w-20 rounded-2xl object-cover shadow-cyber-cyan ring-1 ring-cyan-400/30" />
+          <img src="assets/icon-512.png" alt="SignumForm Bowling Video &amp; Form Analysis" class="h-20 w-20 rounded-2xl object-cover ring-1 ring-cyan-400/30" />
         </div>
 
         <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-white leading-[1.08]">
@@ -217,7 +209,7 @@
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-          <a href="#download" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#18A2D6] to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold text-sm sm:text-base shadow-cyber-cyan transition-all">
+          <a href="#download" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#18A2D6] to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold text-sm sm:text-base transition-all">
             Download Free Preview (3 Clips)
           </a>
           <a href="#pricing" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/50 text-cyan-200 font-bold text-sm sm:text-base transition-all">
@@ -233,14 +225,14 @@
           <span aria-hidden="true">·</span>
           <span>No credit card required</span>
           <span aria-hidden="true">·</span>
-          <span>Works with zero alley Wi-Fi</span>
+          <span>Works without alley Wi-Fi</span>
           <span aria-hidden="true">·</span>
           <span>Videos stay 100% on your computer</span>
         </div>
 
         <!-- Real Live Pro Screenshot Showcase -->
         <div class="pt-4">
-          <div class="cyber-panel rounded-2xl sm:rounded-3xl overflow-hidden border-cyan-400/40 shadow-cyber-cyan max-w-5xl mx-auto text-left">
+          <div class="cyber-panel rounded-2xl sm:rounded-3xl overflow-hidden border-cyan-400/40 max-w-5xl mx-auto text-left">
             <button
               type="button"
               data-lightbox-src="assets/studio-auto-analyze-live.jpg"
@@ -254,11 +246,11 @@
                 decoding="async"
                 class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.01]"
               />
-              <span class="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/45 bg-[#09111B]/90 px-3 py-1 font-mono text-[11px] font-semibold text-cyan-200 shadow-lg backdrop-blur">
+              <span class="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/45 bg-[#09111B]/90 px-3 py-1 text-[11px] font-semibold text-cyan-200 shadow-lg backdrop-blur">
                 🔍 Click to inspect full screen
               </span>
             </button>
-            <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-2.5 bg-[#09111B] border-t border-slate-800/90 text-[11px] font-mono text-slate-300">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-2.5 bg-[#09111B] border-t border-slate-800/90 text-[11px] text-slate-300">
               <span class="flex items-center gap-2">
                 <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
                 <span><strong class="text-white">Real Capture at the Lanes</strong> · Back + Side Synced at Release</span>
@@ -276,9 +268,9 @@
     <section id="preview" class="py-16 lg:py-24 border-b border-slate-800/80">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div class="max-w-3xl mx-auto text-center">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Inside SignumForm v1.4.5</span>
+          <span class="text-xs uppercase tracking-[0.2em] text-cyan-400">Inside SignumForm v1.4.5</span>
           <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-white">
-            Every workflow built for the lanes—from camera capture to coaching breakdown.
+            Built for the lanes, from camera capture to coaching breakdown.
           </h2>
           <p class="mt-3 text-slate-300 text-sm sm:text-base">
             Switch tabs below to inspect the side-by-side video workspace, plain-English shot breakdowns, wireless phone camera setup, and built-in Social Studio.
@@ -305,15 +297,15 @@
         </div>
 
         <!-- Preview Stage Frame -->
-        <div class="cyber-panel rounded-3xl overflow-hidden border-cyan-500/35 shadow-cyber-cyan">
+        <div class="cyber-panel rounded-3xl overflow-hidden border-cyan-500/35 ">
           <div class="flex items-center justify-between px-4 sm:px-6 py-3 bg-[#09111B] border-b border-slate-800">
             <div class="flex items-center gap-2">
               <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
               <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
               <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
-              <span id="previewTitleLabel" class="ml-2 font-mono text-xs text-slate-300">SignumForm — Side-by-Side Video &amp; Body Tracking</span>
+              <span id="previewTitleLabel" class="ml-2 text-xs text-slate-300">SignumForm — Side-by-Side Video &amp; Body Tracking</span>
             </div>
-            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
+            <span class="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
               Offline Ready
             </span>
           </div>
@@ -322,7 +314,7 @@
           <div id="preview-panel-skeleton" class="p-5 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
             <div class="lg:col-span-7">
               <div class="rounded-2xl border border-sky-400/35 bg-[#080C14] overflow-hidden shadow-cyber-silver">
-                <div class="flex items-center justify-between px-3.5 py-2 border-b border-slate-800 bg-[#0D1422] font-mono text-[10px] uppercase tracking-wider">
+                <div class="flex items-center justify-between px-3.5 py-2 border-b border-slate-800 bg-[#0D1422] text-[10px] uppercase tracking-wider">
                   <span class="text-sky-300 font-bold">Back + Side View · Body Tracking + Eye Line</span>
                   <span class="text-emerald-300">Works 100% Offline</span>
                 </div>
@@ -339,7 +331,7 @@
                     decoding="async"
                     class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.015]"
                   />
-                  <span class="pointer-events-none absolute right-2.5 bottom-2.5 rounded-full border border-white/20 bg-[#09111B]/85 px-2.5 py-1 font-mono text-[10px] text-slate-200">
+                  <span class="pointer-events-none absolute right-2.5 bottom-2.5 rounded-full border border-white/20 bg-[#09111B]/85 px-2.5 py-1 text-[10px] text-slate-200">
                     Click to zoom
                   </span>
                 </button>
@@ -347,7 +339,7 @@
             </div>
 
             <div class="lg:col-span-5 space-y-4">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Built-In Body Tracking</span>
+              <span class="text-[11px] uppercase tracking-wider text-cyan-400">Built-In Body Tracking</span>
               <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Two Camera Angles + Instant Body Tracking</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
                 Load Back View and Side View (or Before &amp; After clips), mark the 4 key moments of the approach (Start, Backswing, At the Line, Follow-Through), and click <strong>Align Release</strong> so both videos play in sync frame by frame.
@@ -364,7 +356,7 @@
           <div id="preview-panel-breakdown" class="hidden p-5 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
             <div class="lg:col-span-6 space-y-3">
               <div class="rounded-2xl border border-emerald-400/35 bg-[#080C14] overflow-hidden">
-                <div class="flex items-center justify-between px-3.5 py-2 border-b border-slate-800 bg-[#0D1422] font-mono text-[10px] uppercase tracking-wider">
+                <div class="flex items-center justify-between px-3.5 py-2 border-b border-slate-800 bg-[#0D1422] text-[10px] uppercase tracking-wider">
                   <span class="text-emerald-300 font-bold">Auto-Analyze Shot · Real Output</span>
                   <span class="text-sky-300">Release Timing + Knee + Spine</span>
                 </div>
@@ -381,7 +373,7 @@
                     decoding="async"
                     class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.015]"
                   />
-                  <span class="pointer-events-none absolute right-2.5 bottom-2.5 rounded-full border border-white/20 bg-[#09111B]/85 px-2.5 py-1 font-mono text-[10px] text-slate-200">
+                  <span class="pointer-events-none absolute right-2.5 bottom-2.5 rounded-full border border-white/20 bg-[#09111B]/85 px-2.5 py-1 text-[10px] text-slate-200">
                     Click to zoom
                   </span>
                 </button>
@@ -403,7 +395,7 @@
             </div>
 
             <div class="lg:col-span-6 space-y-4">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Plain-English Coaching Reports</span>
+              <span class="text-[11px] uppercase tracking-wider text-cyan-400">Plain-English Coaching Reports</span>
               <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Easy for Any Bowler to Understand</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
                 <strong>Auto-Analyze Shot</strong> scans the clip right on your computer, finds all 4 approach moments automatically, lines up Back &amp; Side views at release, and writes clear strengths, things to fix, and one simple drill you can tweak with 1-tap Quick Picks.
@@ -420,7 +412,7 @@
           <div id="preview-panel-strip" class="hidden p-5 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
             <div class="lg:col-span-6 space-y-3">
               <div class="rounded-2xl border border-cyan-400/35 bg-[#080C14] overflow-hidden">
-                <div class="flex items-center justify-between px-3.5 py-2 border-b border-slate-800 bg-[#0D1422] font-mono text-[10px] uppercase tracking-wider">
+                <div class="flex items-center justify-between px-3.5 py-2 border-b border-slate-800 bg-[#0D1422] text-[10px] uppercase tracking-wider">
                   <span class="text-cyan-300 font-bold">4-Frame Strip · Start → Finish</span>
                   <span class="text-emerald-300">Auto-Captured + QR Ready</span>
                 </div>
@@ -437,12 +429,12 @@
                     decoding="async"
                     class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.015]"
                   />
-                  <span class="pointer-events-none absolute right-2.5 bottom-2.5 rounded-full border border-white/20 bg-[#09111B]/85 px-2.5 py-1 font-mono text-[10px] text-slate-200">
+                  <span class="pointer-events-none absolute right-2.5 bottom-2.5 rounded-full border border-white/20 bg-[#09111B]/85 px-2.5 py-1 text-[10px] text-slate-200">
                     Click to zoom
                   </span>
                 </button>
               </div>
-              <div class="grid grid-cols-4 gap-1.5 text-center font-mono text-[10px]">
+              <div class="grid grid-cols-4 gap-1.5 text-center text-[10px]">
                 <div class="rounded-lg border border-slate-800 bg-slate-900/70 px-1.5 py-1.5">
                   <div class="text-slate-400">Start</div>
                   <div class="font-bold text-white">5.14s</div>
@@ -463,7 +455,7 @@
             </div>
 
             <div class="lg:col-span-6 space-y-4">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">1-Click Visual Take-Home</span>
+              <span class="text-[11px] uppercase tracking-wider text-cyan-400">1-Click Visual Take-Home</span>
               <h3 class="font-display text-xl sm:text-2xl font-bold text-white">4-Shot Sequence Strips + Phone Sharing</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
                 Freeze the four moments that matter most—<strong>Start, Backswing, At the Line, and Follow-Through</strong>—complete with your body tracking guides and on-screen drawings included, ready to save or share.
@@ -485,7 +477,7 @@
                 <img src="assets/studio-qr-bridge-live.jpg"
                      alt="SignumForm Wireless QR Bridge showing Back Camera and Side Camera QR pairing codes"
                      class="w-full h-56 sm:h-64 object-cover object-center transition duration-300 group-hover:scale-[1.01]" loading="lazy" />
-                <div class="flex items-center justify-between border-t border-white/10 bg-[#070B12] px-3.5 py-2 text-[11px] font-mono text-slate-300">
+                <div class="flex items-center justify-between border-t border-white/10 bg-[#070B12] px-3.5 py-2 text-[11px] text-slate-300">
                   <span class="text-sky-300 font-semibold">Wireless QR Bridge — Back &amp; Side Camera Pairing Codes</span>
                   <span class="text-slate-400">Click to zoom</span>
                 </div>
@@ -496,7 +488,7 @@
                 <img src="assets/studio-watch-folder-live.jpg"
                      alt="SignumForm Instant Watch Folder Auto-Import modal with alternating Back View to Side View placement"
                      class="w-full h-44 sm:h-48 object-cover object-center transition duration-300 group-hover:scale-[1.01]" loading="lazy" />
-                <div class="flex items-center justify-between border-t border-white/10 bg-[#070B12] px-3.5 py-2 text-[11px] font-mono text-slate-300">
+                <div class="flex items-center justify-between border-t border-white/10 bg-[#070B12] px-3.5 py-2 text-[11px] text-slate-300">
                   <span class="text-emerald-300 font-semibold">Instant Watch Folder — Auto-Alternate Back &rarr; Side Import</span>
                   <span class="text-slate-400">Click to zoom</span>
                 </div>
@@ -504,7 +496,7 @@
             </div>
 
             <div class="lg:col-span-6 space-y-4">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Zero File Juggling at the Lanes</span>
+              <span class="text-[11px] uppercase tracking-wider text-cyan-400">No File Juggling at the Lanes</span>
               <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Film With Your Phone or iPad—No Cables Needed</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
                 Scan the QR code on your screen with one or two phones or iPads over Wi-Fi or your phone’s hotspot. Film from behind and from the side—clips drop straight into the right video slot with remote Start/Stop recording.
@@ -521,8 +513,8 @@
           <div id="preview-panel-social" class="hidden p-5 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
             <div class="lg:col-span-6 rounded-2xl border border-white/10 bg-[#0A101A] p-5 space-y-3">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-300">Social Studio Output</span>
-                <div class="flex gap-1.5 font-mono text-[10px]">
+                <span class="text-[10px] uppercase tracking-wider text-cyan-300">Social Studio Output</span>
+                <div class="flex gap-1.5 text-[10px]">
                   <span class="rounded-md bg-sky-500 text-slate-950 font-bold px-2 py-0.5">Photo Carousel</span>
                   <span class="rounded-md bg-slate-800 text-slate-300 px-2 py-0.5">Vertical Reel</span>
                 </div>
@@ -544,7 +536,7 @@
             </div>
 
             <div class="lg:col-span-6 space-y-4">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Built for Bowling Coaches &amp; Academies</span>
+              <span class="text-[11px] uppercase tracking-wider text-cyan-400">Built for Bowling Coaches &amp; Academies</span>
               <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Turn Lesson Breakdowns Into Branded Reels &amp; Carousels</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
                 Keep social posting cleanly separated from your coaching screen. Bookmark any shot, toggle bowler face blur and anonymous naming, brand slides with your own logo and @handle, and publish straight to your Facebook Page or Phone QR.
@@ -566,7 +558,7 @@
     <section id="features" class="py-16 lg:py-24 bg-[#0D1624] border-b border-slate-800/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div class="max-w-3xl">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Purpose-Built for Ten-Pin Bowling</span>
+          <span class="text-xs uppercase tracking-[0.2em] text-cyan-400">Purpose-Built for Ten-Pin Bowling</span>
           <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-white">
             What it does on the lanes.
           </h2>
@@ -574,7 +566,7 @@
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-3">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">01 · Slow-Motion Video</span>
+            <span class="text-[11px] uppercase tracking-wider text-sky-400">01 · Slow-Motion Video</span>
             <h3 class="font-display text-lg font-bold text-white">Side-by-Side Slow-Mo &amp; Before/After</h3>
             <p class="text-sm text-slate-300 leading-relaxed">
               Step at 0.1x, 0.25x, 0.5x, or frame-by-frame across Back View + Side View or Before vs. After comparisons with pinch/drag zoom, brightness/contrast, flip toggle, and loop any part of the approach.
@@ -583,7 +575,7 @@
 
           <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">02 · Automatic Body Tracking</span>
+              <span class="text-[11px] uppercase tracking-wider text-emerald-400">02 · Automatic Body Tracking</span>
               <h3 class="font-display text-lg font-bold text-white">Body Tracking, Guides &amp; Swing Paths</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
                 Tracks the bowler’s movement right on your Mac or Windows laptop—no internet, no cloud uploads, and no per-minute fees. Shows posture lines, eye-level guides, joint angles, and swing paths automatically.
@@ -607,7 +599,7 @@
 
           <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">03 · Instant Breakdowns</span>
+              <span class="text-[11px] uppercase tracking-wider text-cyan-400">03 · Instant Breakdowns</span>
               <h3 class="font-display text-lg font-bold text-white">Auto-Analyze &amp; Coaching Reports</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
                 Automatically marks Start, Backswing, At the Line, and Follow-Through, checks spine tilt, knee bend &amp; head stability, and builds plain-English report cards bowlers actually remember.
@@ -631,7 +623,7 @@
 
           <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-amber-300">04 · Phone &amp; iPad Capture</span>
+              <span class="text-[11px] uppercase tracking-wider text-amber-300">04 · Phone &amp; iPad Capture</span>
               <h3 class="font-display text-lg font-bold text-white">Wireless Phone Capture &amp; Watch Folder</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
                 Use one or two iPhones or iPads as wireless lane cameras over Wi-Fi or a phone hotspot—or turn on Watch Folder to import clips automatically and alternate Back and Side views.
@@ -644,7 +636,7 @@
               <img src="assets/studio-qr-bridge-live.jpg"
                    alt="SignumForm Wireless QR Bridge modal"
                    class="w-full h-36 object-cover object-center transition duration-300 group-hover:scale-[1.03]" loading="lazy" />
-              <div class="flex items-center justify-between px-3 py-1.5 text-[10px] font-mono text-amber-300 bg-[#070B12]/90">
+              <div class="flex items-center justify-between px-3 py-1.5 text-[10px] text-amber-300 bg-[#070B12]/90">
                 <span>View Phone Capture</span>
                 <span>Click to zoom</span>
               </div>
@@ -653,7 +645,7 @@
 
           <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">05 · Share &amp; Grow</span>
+              <span class="text-[11px] uppercase tracking-wider text-sky-400">05 · Share &amp; Grow</span>
               <h3 class="font-display text-lg font-bold text-white">4-Shot Strips, Social Studio &amp; Phone Packs</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
                 Create Start-to-Finish 4-shot strips, vertical Reels, and photo slides with optional face blur and your own logo—or let students scan a QR code to take their lesson home on their phone.
@@ -676,7 +668,7 @@
           </article>
 
           <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-3">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">06 · Built for Privacy</span>
+            <span class="text-[11px] uppercase tracking-wider text-emerald-400">06 · Built for Privacy</span>
             <h3 class="font-display text-lg font-bold text-white">Your Videos Stay on Your Computer</h3>
             <p class="text-sm text-slate-300 leading-relaxed">
               Student videos and coaching notes stay privately on your own laptop—never uploaded to a cloud server. Built-in privacy controls let you hide student names and blur faces whenever you share clips.
@@ -692,7 +684,7 @@
     <section id="how-it-works" class="py-16 lg:py-20 border-b border-slate-800/80">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div class="max-w-2xl mx-auto text-center">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Try Real Footage First</span>
+          <span class="text-xs uppercase tracking-[0.2em] text-cyan-400">Try Real Footage First</span>
           <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-white">
             Verify it works with your clips before paying a dime.
           </h2>
@@ -700,21 +692,21 @@
 
         <div class="grid md:grid-cols-3 gap-6">
           <div class="cyber-panel rounded-3xl p-6 space-y-2.5">
-            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/20 text-sky-300 font-mono text-sm font-bold border border-sky-400/35">1</span>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/20 text-sky-300 text-sm font-bold border border-sky-400/35">1</span>
             <h3 class="font-display text-lg font-bold text-white">Download Free</h3>
             <p class="text-sm text-slate-300 leading-relaxed">
               Install SignumForm on Mac or Windows—no email gate, no credit card, and no expiring countdown clock.
             </p>
           </div>
           <div class="cyber-panel rounded-3xl p-6 space-y-2.5">
-            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-300 font-mono text-sm font-bold border border-cyan-400/35">2</span>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-300 text-sm font-bold border border-cyan-400/35">2</span>
             <h3 class="font-display text-lg font-bold text-white">Test Up to 3 Clips</h3>
             <p class="text-sm text-slate-300 leading-relaxed">
               Drop in your own iPhone, Android, or iPad bowling clips (or connect wirelessly by QR code) to verify smooth frame-by-frame sync and on-screen drawing tools.
             </p>
           </div>
           <div class="cyber-panel rounded-3xl p-6 space-y-2.5">
-            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 font-mono text-sm font-bold border border-emerald-400/35">3</span>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 text-sm font-bold border border-emerald-400/35">3</span>
             <h3 class="font-display text-lg font-bold text-white">Unlock Once Forever</h3>
             <p class="text-sm text-slate-300 leading-relaxed">
               Purchase once for $59.99, enter your Pro unlock key inside the app, and unlock unlimited clips, body tracking &amp; exports permanently.
@@ -731,7 +723,7 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div class="space-y-6">
           <div class="max-w-2xl">
-            <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Built For Real Coaches &amp; Bowlers</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-cyan-400">Built For Real Coaches &amp; Bowlers</span>
             <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-white">
               Who uses SignumForm on the lanes?
             </h2>
@@ -739,7 +731,7 @@
 
           <div class="grid md:grid-cols-3 gap-6">
             <div class="cyber-panel rounded-3xl p-6 space-y-2.5">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-sky-300 font-bold">Private &amp; USBC Coaches</span>
+              <span class="text-[11px] uppercase tracking-wider text-sky-300 font-bold">Private &amp; USBC Coaches</span>
               <h3 class="font-display text-lg font-bold text-white">Run Sharper Paid Lessons</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
                 Film Back + Side views wirelessly on iPhones, auto-stamp release timing, and send bowlers home with a scannable QR lesson pack before the next lesson walks up.
@@ -747,15 +739,15 @@
             </div>
 
             <div class="cyber-panel rounded-3xl p-6 space-y-2.5 border-emerald-400/30">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-300 font-bold">High School &amp; College Teams</span>
-              <h3 class="font-display text-lg font-bold text-white">Youth Privacy + Zero Wi-Fi</h3>
+              <span class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">High School &amp; College Teams</span>
+              <h3 class="font-display text-lg font-bold text-white">Youth Privacy + Offline Mode</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
                 Student videos stay 100% local on the coaching laptop instead of third-party servers. Toggle 1-click face blur for team reels and outfit 5 laptops for $199.99 total.
               </p>
             </div>
 
             <div class="cyber-panel rounded-3xl p-6 space-y-2.5">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-amber-300 font-bold">Tournament &amp; League Bowlers</span>
+              <span class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Tournament &amp; League Bowlers</span>
               <h3 class="font-display text-lg font-bold text-white">Own Your Tools Outright</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
                 Compare Good Shots vs Missed Shots in Before/After sync, check eye-level stability and slide-knee angle in 0.25x slow-mo—without another $25/mo app bill.
@@ -768,10 +760,10 @@
         <div class="cyber-panel rounded-3xl overflow-hidden border-cyan-500/30">
           <div class="px-6 py-5 bg-[#09111B] border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Side-by-Side Comparison</span>
+              <span class="text-[11px] uppercase tracking-wider text-cyan-400">Side-by-Side Comparison</span>
               <h3 class="font-display text-xl font-bold text-white">Why Coaches Switch From Monthly Cloud Video Apps</h3>
             </div>
-            <span class="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 font-mono text-[11px] font-bold text-emerald-300">
+            <span class="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-[11px] font-bold text-emerald-300">
               Save $660 – $1,740+ over 3 years
             </span>
           </div>
@@ -779,7 +771,7 @@
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
               <thead>
-                <tr class="border-b border-slate-800 bg-[#0D1624] text-xs font-mono uppercase tracking-wider text-slate-400">
+                <tr class="border-b border-slate-800 bg-[#0D1624] text-xs uppercase tracking-wider text-slate-400">
                   <th class="px-6 py-3.5">Capability</th>
                   <th class="px-6 py-3.5 text-cyan-300">SignumForm Pro</th>
                   <th class="px-6 py-3.5 text-slate-400">Typical Cloud Coaching Apps</th>
@@ -829,9 +821,9 @@
     <section id="pricing" class="py-16 lg:py-24 bg-[#0D1624] border-b border-slate-800/80">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div class="max-w-3xl mx-auto text-center space-y-3">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">One-Time Pricing</span>
+          <span class="text-xs uppercase tracking-[0.2em] text-cyan-400">One-Time Pricing</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
-            Own SignumForm Pro forever for $59.99—instead of $240–$600/year.
+            Own SignumForm Pro once for $59.99. No $240–$600/year subscriptions.
           </h2>
           <p class="text-slate-300 text-sm sm:text-base">
             Start with the Free Starter preview to try it on your own bowling videos first, then unlock everything permanently with a single one-time payment.
@@ -843,8 +835,8 @@
           <div class="cyber-panel rounded-3xl p-7 flex flex-col justify-between space-y-6">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-xs uppercase tracking-wider text-slate-300 font-bold">Free Starter</span>
-                <span class="rounded-full bg-slate-800 border border-slate-700 px-3 py-1 font-mono text-[11px] text-slate-300">No Credit Card</span>
+                <span class="text-xs uppercase tracking-wider text-slate-300 font-bold">Free Starter</span>
+                <span class="rounded-full bg-slate-800 border border-slate-700 px-3 py-1 text-[11px] text-slate-300">No Credit Card</span>
               </div>
               <div class="flex items-baseline gap-2">
                 <span class="font-display text-4xl font-extrabold text-white">$0</span>
@@ -865,16 +857,16 @@
           </div>
 
           <!-- Pro Tier -->
-          <div class="cyber-panel rounded-3xl p-7 border-cyan-400/50 shadow-cyber-cyan flex flex-col justify-between space-y-6 relative overflow-hidden">
+          <div class="cyber-panel rounded-3xl p-7 border-cyan-400/50 flex flex-col justify-between space-y-6 relative overflow-hidden">
             <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#18A2D6] to-emerald-400"></div>
             <div class="space-y-4">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-xs uppercase tracking-wider text-cyan-300 font-bold">SignumForm Pro</span>
-                <span class="rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 font-mono text-[11px] font-bold text-emerald-300">Permanent Unlock</span>
+                <span class="text-xs uppercase tracking-wider text-cyan-300 font-bold">SignumForm Pro</span>
+                <span class="rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 text-[11px] font-bold text-emerald-300">Permanent Unlock</span>
               </div>
               <div class="flex items-baseline gap-2">
                 <span class="font-display text-4xl font-extrabold text-white">$59.99</span>
-                <span class="text-sm text-slate-300">one-time · zero subscriptions</span>
+                <span class="text-sm text-slate-300">one-time · No Subscriptions</span>
               </div>
               <ul class="space-y-2.5 text-sm text-slate-100 pt-2">
                 <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> <strong>Unlimited</strong> students, shot sessions &amp; video clips</li>
@@ -886,7 +878,7 @@
               </ul>
             </div>
 
-            <button type="button" id="buyProBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#18A2D6] to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold text-sm shadow-cyber-cyan transition-all cursor-pointer">
+            <button type="button" id="buyProBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#18A2D6] to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold text-sm transition-all cursor-pointer">
               Get SignumForm Pro — $59.99 Once
             </button>
           </div>
@@ -895,7 +887,7 @@
         <!-- Team / Academy 5-Pack -->
         <div class="cyber-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-slate-700">
           <div>
-            <span class="font-mono text-[11px] uppercase tracking-wider text-amber-300 font-bold">High Schools · Collegiate Programs · Pro Shops</span>
+            <span class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">High Schools · Collegiate Programs · Pro Shops</span>
             <h3 class="font-display text-lg font-bold text-white mt-0.5">Team / Academy 5-License Pack — $199.99 One-Time</h3>
             <p class="text-xs sm:text-sm text-slate-300 mt-1">Outfit up to 5 coaching laptops (Mac or Windows) with permanent Pro licenses.</p>
           </div>
@@ -912,7 +904,7 @@
     <section id="download" class="py-16 lg:py-20 border-b border-slate-800/80">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div class="text-center max-w-2xl mx-auto">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Version 1.4.5 · Mac &amp; Windows</span>
+          <span class="text-xs uppercase tracking-[0.2em] text-cyan-400">Version 1.4.5 · Mac &amp; Windows</span>
           <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-white">Download SignumForm</h2>
           <p class="mt-2 text-sm text-slate-300">Starts in Free Starter mode (3 test video clips included). Enter your Pro key anytime inside the app to unlock forever.</p>
         </div>
@@ -920,8 +912,8 @@
         <div class="grid sm:grid-cols-2 gap-6">
           <div class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-4">
             <div class="flex items-center justify-between">
-              <span class="font-mono text-xs uppercase tracking-wider text-cyan-300 font-bold">macOS Desktop</span>
-              <span class="font-mono text-[11px] text-slate-400">Apple Silicon (M1–M4) .dmg</span>
+              <span class="text-xs uppercase tracking-wider text-cyan-300 font-bold">macOS Desktop</span>
+              <span class="text-[11px] text-slate-400">Apple Silicon (M1–M4) .dmg</span>
             </div>
             <h3 class="font-display text-xl font-bold text-white">SignumForm for Mac</h3>
             <p class="text-xs text-slate-300 leading-relaxed">
@@ -937,8 +929,8 @@
 
           <div class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-4">
             <div class="flex items-center justify-between">
-              <span class="font-mono text-xs uppercase tracking-wider text-emerald-300 font-bold">Windows 10 / 11</span>
-              <span class="font-mono text-[11px] text-slate-400">64-Bit Installer .exe</span>
+              <span class="text-xs uppercase tracking-wider text-emerald-300 font-bold">Windows 10 / 11</span>
+              <span class="text-[11px] text-slate-400">64-Bit Installer .exe</span>
             </div>
             <h3 class="font-display text-xl font-bold text-white">SignumForm for Windows</h3>
             <p class="text-xs text-slate-300 leading-relaxed">
@@ -957,7 +949,7 @@
           <span>
             <strong class="text-white">Need help?</strong> SignumForm is published &amp; supported by <strong class="text-cyan-300">Legacy Computing Services LLC</strong> (Bel Air, MD).
           </span>
-          <div class="flex flex-wrap items-center gap-4 shrink-0 font-mono">
+          <div class="flex flex-wrap items-center gap-4 shrink-0">
             <a href="mailto:scott@legacycomputingservices.com?subject=SignumForm%20Support" class="text-cyan-300 hover:text-cyan-200 underline underline-offset-2">scott@legacycomputingservices.com</a>
             <a href="https://legacycomputingservices.com/privacy.html" class="text-slate-300 hover:text-white underline underline-offset-2">Terms &amp; EULA</a>
           </div>
@@ -971,7 +963,7 @@
     <section id="faq" class="py-16 lg:py-20 bg-[#0D1624] border-b border-slate-800/80">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div class="text-center">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Common Questions</span>
+          <span class="text-xs uppercase tracking-[0.2em] text-cyan-400">Common Questions</span>
           <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-white">Frequently Asked Questions</h2>
         </div>
 
@@ -1044,9 +1036,9 @@
     <!-- =================================================================== -->
     <section id="get-access" class="py-16 lg:py-24">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="cyber-panel rounded-3xl p-6 sm:p-10 border-cyan-500/35 shadow-cyber-cyan">
+        <div class="cyber-panel rounded-3xl p-6 sm:p-10 border-cyan-500/35 ">
           <div class="text-center max-w-xl mx-auto">
-            <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Direct From Bel Air, Maryland</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-cyan-400">Direct From Bel Air, Maryland</span>
             <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-white">
               Download Link, Pro License, or Coach Demo
             </h2>
@@ -1058,22 +1050,22 @@
           <form id="sfLeadForm" class="mt-8 space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label for="sfName" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">Your Name <span class="text-emerald-400">*</span></label>
+                <label for="sfName" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Your Name <span class="text-emerald-400">*</span></label>
                 <input id="sfName" type="text" required placeholder="Alex Morgan" class="w-full rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none" />
               </div>
               <div>
-                <label for="sfEmail" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">Email Address <span class="text-emerald-400">*</span></label>
+                <label for="sfEmail" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Email Address <span class="text-emerald-400">*</span></label>
                 <input id="sfEmail" type="email" required placeholder="coach@example.com" class="w-full rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none" />
               </div>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label for="sfPlatform" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">Computer / Setup <span class="text-emerald-400">*</span></label>
+                <label for="sfPlatform" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Computer / Setup <span class="text-emerald-400">*</span></label>
                 <input id="sfPlatform" type="text" required placeholder="MacBook Air M2 + iPhone 15" class="w-full rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none" />
               </div>
               <div>
-                <label for="sfPlan" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">What Do You Need?</label>
+                <label for="sfPlan" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">What Do You Need?</label>
                 <select id="sfPlan" class="w-full rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white outline-none">
                   <option value="Free Mac Download (.dmg)">Free Mac Download (.dmg)</option>
                   <option value="Windows Build (.exe)">Windows Build (.exe)</option>
@@ -1085,11 +1077,11 @@
             </div>
 
             <div>
-              <label for="sfNotes" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">Notes / Coaching Setup</label>
+              <label for="sfNotes" class="block text-xs uppercase tracking-wider text-slate-300 mb-1.5">Notes / Coaching Setup</label>
               <textarea id="sfNotes" rows="3" placeholder="Tell us if you coach youth/adult bowlers, run a pro shop, or want to test before buying..." class="w-full rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none"></textarea>
             </div>
 
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#18A2D6] to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold text-sm sm:text-base shadow-cyber-cyan transition-all cursor-pointer">
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#18A2D6] to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold text-sm sm:text-base transition-all cursor-pointer">
               Send Request →
             </button>
 
@@ -1130,11 +1122,11 @@
           <img src="assets/icon-192.png" alt="SignumForm" class="h-10 w-10 rounded-xl object-cover ring-1 ring-white/15" />
           <div>
             <span class="block font-display text-sm font-extrabold text-white">SignumForm</span>
-            <span class="block font-mono text-[11px] text-slate-400">Built by Legacy Computing Services LLC · Bel Air, MD</span>
+            <span class="block text-[11px] text-slate-400">Built by Legacy Computing Services LLC · Bel Air, MD</span>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-5 text-xs font-mono text-slate-400">
+        <div class="flex flex-wrap items-center gap-5 text-xs text-slate-400">
           <a href="../" class="hover:text-cyan-400">Legacy Computing Services</a>
           <a href="../prism/" class="hover:text-cyan-400">Prism Bowling</a>
           <a href="https://legacycomputingservices.com/privacy.html" class="hover:text-cyan-400">Terms &amp; EULA</a>
@@ -1152,7 +1144,7 @@
   <div id="sfLightbox" class="hidden fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
     <div class="relative max-w-6xl w-full space-y-3">
       <div class="flex items-center justify-between gap-4 text-xs sm:text-sm text-slate-200">
-        <span id="sfLightboxCaption" class="font-mono text-cyan-300 truncate"></span>
+        <span id="sfLightboxCaption" class="text-cyan-300 truncate"></span>
         <button type="button" id="sfLightboxClose" class="shrink-0 rounded-lg border border-white/20 bg-white/10 hover:bg-white/20 px-3 py-1.5 font-semibold text-white">
           Close (Esc)
         </button>

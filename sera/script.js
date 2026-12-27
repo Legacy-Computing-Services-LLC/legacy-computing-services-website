@@ -1173,7 +1173,7 @@
       {
         key: "macArm64",
         title: "macOS (Apple Silicon)",
-        subtitle: "macOS 14+ · M1 / M2 / M3 / M4 (.dmg)",
+        subtitle: "macOS 14+ · All Apple Silicon (M-series) Macs (.dmg)",
         buttonLabel: "Download .dmg",
         url: isAllowedDownloadUrl(dl.macArm64) ? dl.macArm64 : "",
         ver: pVers.macArm64 || version,

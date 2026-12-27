@@ -49,7 +49,7 @@
     title.style.cssText = 'font-weight:700;font-size:12px;letter-spacing:0.04em;text-transform:uppercase;color:#7DD3FC;margin-bottom:3px;';
 
     var body = document.createElement('div');
-    body.textContent = "We're moving a few things around right now, so some pictures may not appear. Give us some time — we'll be back up to normal in a little bit.";
+    body.textContent = "Just like the Ravens missing the playoffs, we missed something while moving things around — so a few pictures may not show up right now. We're rebuilding it as soon as we can.";
     body.style.cssText = 'color:#CBD5E1;font-size:12.5px;';
 
     copy.appendChild(title);

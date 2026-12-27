@@ -804,7 +804,7 @@
 
       const col2 = el("div");
       col2.appendChild(el("p", "platform-summary", p.summary));
-      col2.appendChild(el("span", "platform-highlight", p.highlight));
+      if (p.highlight) col2.appendChild(el("span", "platform-highlight", p.highlight));
 
       const tagClass =
         p.statusKind === "built"

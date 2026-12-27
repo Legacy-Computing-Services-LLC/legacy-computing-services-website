@@ -656,6 +656,16 @@ code {
   text-transform: uppercase;
   color: var(--brass);
 }
+.local-note {
+  margin: 14px auto 0;
+  max-width: 720px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--text-sub);
+}
+.local-note strong {
+  color: var(--brass);
+}
 
 .flow-grid,
 .benefit-grid,

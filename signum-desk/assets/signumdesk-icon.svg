@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="sdBg" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#127772" />
+      <stop offset="55%" stop-color="#0B5652" />
+      <stop offset="100%" stop-color="#073A37" />
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="196" fill="url(#sdBg)" />
+  <circle cx="512" cy="512" r="316" fill="none" stroke="#DFA456" stroke-width="24" />
+  <g stroke="#DFA456" stroke-width="11">
+    <line x1="512" y1="206" x2="512" y2="236" />
+    <line x1="512" y1="818" x2="512" y2="788" />
+    <line x1="206" y1="512" x2="236" y2="512" />
+    <line x1="818" y1="512" x2="788" y2="512" />
+  </g>
+  <rect x="296" y="296" width="200" height="200" rx="22" fill="#F6F5F1" />
+  <rect x="528" y="296" width="200" height="200" rx="22" fill="#3FA99B" />
+  <rect x="296" y="528" width="200" height="200" rx="22" fill="#3FA99B" />
+  <rect x="528" y="528" width="200" height="200" rx="22" fill="#121316" stroke="#DFA456" stroke-width="14" />
+  <circle cx="628" cy="628" r="38" fill="#DFA456" />
+  <circle cx="396" cy="396" r="22" fill="#0B5652" />
+</svg>

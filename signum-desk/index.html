@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignumDesk — Big Software Makes You Bend. We Don't. | Legacy Computing Services LLC</title>
+  <meta name="description" content="SignumDesk is custom-built business software by Legacy Computing Services LLC. Your name, your rules, Mac/Windows/mobile, and zero corporate bloat." />
+  <link rel="canonical" href="https://legacycomputingservices.com/signum-desk/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/signumdesk-icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <meta name="theme-color" content="#23252a" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <meta property="og:title" content="SignumDesk — Big Software Makes You Bend. We Don't." />
+  <meta property="og:description" content="Low-key, custom-built business software by Legacy Computing Services LLC. Your name, your rules, zero corporate bloat." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://legacycomputingservices.com/signum-desk/" />
+  <meta property="og:image" content="https://legacycomputingservices.com/signum-desk/assets/shots/today-dashboard.png" />
+  <meta property="og:image:alt" content="SignumDesk Today Dashboard prototype showing bench queue, schedule, money snapshot, and recent activity." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SignumDesk — Big Software Makes You Bend. We Don't." />
+  <meta name="twitter:description" content="Low-key, custom-built business software by Legacy Computing Services LLC. Your name, your rules, zero corporate bloat." />
+  <meta name="twitter:image" content="https://legacycomputingservices.com/signum-desk/assets/shots/today-dashboard.png" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
+</head>
+<body>
+  <div class="mock-bar">
+    <a href="../" class="mock-bar-home">← <strong>Legacy Computing Services</strong></a>
+    <span class="mock-bar-right">No sales team. No fluff.</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="./assets/signumdesk-icon.svg" alt="SignumDesk" width="36" height="36" />
+        <div class="brand-copy">
+          <strong>SignumDesk</strong>
+          <span>Legacy Computing Services</span>
+        </div>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#showcase">Examples</a>
+        <a href="#workflows">How It Moves</a>
+        <a href="#options">Options</a>
+        <a href="#suite">More</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="btn btn-ghost btn-sm" aria-label="Switch light or dark appearance">
+          ☀ Light
+        </button>
+        <a href="#custom-brief" class="btn btn-primary btn-sm">Talk to Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="eyebrow">Not Another Box to Fit Into</div>
+      <h1>Big software makes you bend. <span>We build it around you.</span></h1>
+      <p class="hero-sub">
+        Not your typical customer manager or shop software. <strong>SignumDesk</strong> is the core system we built for Legacy Computing Services — and decided to share in the fun. Customizable from screen one: workable, friendly, and limited backtalk.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#custom-brief" class="btn btn-primary btn-lg">Tell Us What Slows You Down</a>
+        <a href="#showcase" class="btn btn-ghost btn-lg">See Examples ↓</a>
+      </div>
+
+      <div class="trust-strip">
+        <span>✓ Zero corporate bloat</span>
+        <span>✓ Your name &amp; logo</span>
+        <span>✓ Mac, Windows, iPhone, iPad &amp; Android</span>
+        <span>✓ Live updates (webhooks)</span>
+      </div>
+    </section>
+
+    <!-- Interactive Showcase -->
+    <section id="showcase" class="showcase-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Proof, Not Promises</div>
+          <h2>Same backbone. Totally different shops.</h2>
+          <p>
+            Click through below. Watch the names, colors, cards, sizes, and helpers reshape for real work. <em>Bowling Pro Shop is Example #1.</em>
+          </p>
+        </div>
+
+        <div class="industry-tabs" role="tablist" aria-label="Choose a business style">
+          <button type="button" role="tab" class="ind-tab active" data-industry="bowling" aria-selected="true">
+            Bowling Pro Shop <span class="tab-pill">Example #1</span>
+          </button>
+          <button type="button" role="tab" class="ind-tab" data-industry="bike" aria-selected="false">
+            Bike Repair &amp; Fit
+          </button>
+          <button type="button" role="tab" class="ind-tab" data-industry="detailing" aria-selected="false">
+            Auto Detailing
+          </button>
+          <button type="button" role="tab" class="ind-tab" data-industry="guitar" aria-selected="false">
+            Guitar Tech Bench
+          </button>
+          <button type="button" role="tab" class="ind-tab" data-industry="custom" aria-selected="false">
+            Your Business
+          </button>
+        </div>
+
+        <div id="previewFrame" class="preview-shell" aria-live="polite">
+          <aside class="preview-rail">
+            <div class="preview-brand">
+              <div class="preview-avatar" id="pvAvatar">PS</div>
+              <div>
+                <div class="preview-shop" id="pvShopName">Pinecrest Pro Shop</div>
+                <div class="preview-sub" id="pvShopSub">Oakridge Bowl · Custom App</div>
+              </div>
+            </div>
+            <div class="preview-search" id="pvSearch">Find bowler or ball… <kbd>Search</kbd></div>
+            <div class="preview-nav" id="pvNav"></div>
+            <div class="preview-suite">
+              <div class="pv-tiny">COMPANION TOOLS</div>
+              <div id="pvSuiteLinks" class="pv-suite-items"></div>
+            </div>
+          </aside>
+
+          <div class="preview-main">
+            <div class="preview-topbar">
+              <div>
+                <div class="pv-title" id="pvHeading">Bowlers &amp; Specs</div>
+                <div class="pv-sub" id="pvHeadingSub">Digital Drill Spec Cards, weight-by-weight stock, and bowler history.</div>
+              </div>
+              <span class="pv-cta" id="pvPrimaryBtn">+ New Bowler</span>
+            </div>
+
+            <div class="preview-grid">
+              <div class="pv-card">
+                <div class="pv-card-head">
+                  <div>
+                    <strong id="pvCardTitle">Drill Spec Card</strong>
+                    <div class="pv-meta" id="pvCustomerName">Sample Card: Jordan Rivera</div>
+                  </div>
+                  <span class="pv-badge" id="pvBadge">Paper Photo Saved</span>
+                </div>
+                <div class="pv-fields" id="pvFields"></div>
+              </div>
+
+              <div class="pv-side">
+                <div class="pv-card">
+                  <div class="pv-card-head">
+                    <strong id="pvStockTitle">Shelf Stock</strong>
+                    <span class="pv-badge pv-badge-ok" id="pvStockItem">6 On Hand</span>
+                  </div>
+                  <div class="pv-variants" id="pvVariants"></div>
+                </div>
+
+                <div class="pv-card pv-adapter-card" id="pvAdapterCard">
+                  <div class="pv-tiny">BUILT-IN HELPER</div>
+                  <div class="pv-adapter-title" id="pvAdapterTitle">Bowling Ball Lookup</div>
+                  <p class="pv-adapter-desc" id="pvAdapterDesc"></p>
+                  <div id="pvAttribution" class="pv-attribution"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real Prototype Screenshots -->
+        <div class="shots-block">
+          <div class="shots-head">
+            <h3>Real screens from our Bowling Pro Shop prototype</h3>
+            <p>As you can tell, we're bowlers — so we use bowling examples a lot. Sample data only (earlier <em>OwnCommand</em> prototype), showing how tailored any build can get. Click any screen to enlarge.</p>
+          </div>
+          <div class="shots-grid">
+            <button type="button" class="shot-card" data-shot="./assets/shots/today-dashboard.png" data-caption="Today view — bench queue, schedule, money snapshot, and recent activity in one calm glance.">
+              <img src="./assets/shots/today-dashboard.png" alt="Pinecrest Pro Shop Today dashboard screenshot" loading="lazy" />
+              <div class="shot-cap">
+                <strong>Today Dashboard</strong>
+                <span>Bench queue, schedule &amp; money snapshot</span>
+              </div>
+            </button>
+            <button type="button" class="shot-card" data-shot="./assets/shots/drill-spec-card.png" data-caption="Custom Drill Spec Card — live ball diagram, measurements, and snap-a-photo support for legacy paper cards.">
+              <img src="./assets/shots/drill-spec-card.png" alt="Bowler Drill Spec Card screenshot with live ball diagram" loading="lazy" />
+              <div class="shot-cap">
+                <strong>Custom Spec Card</strong>
+                <span>Measurements, ball visual &amp; paper-card photo</span>
+              </div>
+            </button>
+            <button type="button" class="shot-card" data-shot="./assets/shots/purchase-history.png" data-caption="Running Purchase History — lifetime spend, past gear &amp; service records, and quick 'Mark Ready' actions.">
+              <img src="./assets/shots/purchase-history.png" alt="Bowler purchase history ledger screenshot" loading="lazy" />
+              <div class="shot-cap">
+                <strong>Purchase History</strong>
+                <span>Running totals &amp; every past job together</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connected Workflows -->
+    <section id="workflows" class="container section-block">
+      <div class="section-head">
+        <div class="eyebrow">Stop Doing Things Twice</div>
+        <h2>One click moves the whole job forward.</h2>
+        <p>No retyping the same customer into four different tabs just to finish a sale.</p>
+      </div>
+
+      <div class="flow-grid">
+        <div class="flow-step">
+          <div class="flow-num">01</div>
+          <h3>Quote Said Yes</h3>
+          <p>Turns into an <strong>Invoice</strong> and a spot on your <strong>Calendar</strong> immediately — zero copy-pasting.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">02</div>
+          <h3>Paid &amp; Logged</h3>
+          <p>Mark it paid however you take money. <strong>Money In</strong>, a quick <strong>Thank-You Note</strong>, and your feed update right behind it.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">03</div>
+          <h3>Ordering, Made Cool Again</h3>
+          <p>We can wire in your distributors and suppliers so reordering stays simple, easy, and quick — and checking a box in updates your shelf counts and spending together.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">04</div>
+          <h3>Find It in Seconds</h3>
+          <p>One search box pulls up any customer, size on the shelf, past order, or invoice without hunting.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LCS Manifesto -->
+    <section class="container manifesto-wrap">
+      <blockquote class="manifesto">
+        <p>
+          Your day job is running your business and making money. Technology should never get in the way of that.
+          That part is our job. More importantly, we like seeing things work and finally
+          <span>putting technology in its place.</span>
+        </p>
+        <footer>— Legacy Computing Services LLC</footer>
+      </blockquote>
+    </section>
+
+    <!-- Buyer Benefits -->
+    <section class="container section-block">
+      <div class="section-head">
+        <div class="eyebrow">Built Against the Grain</div>
+        <h2>Software that stays out of your way.</h2>
+      </div>
+
+      <div class="benefit-grid">
+        <article class="b-card">
+          <h3>Right the First Time</h3>
+          <p>Pulls verified specs and product details straight from trusted corners of the web, so there are fewer typos at the counter.</p>
+        </article>
+        <article class="b-card">
+          <h3>Live Updates (Webhooks)</h3>
+          <p>Payments clear, inquiries land, shipments move — the news drops straight in automatically instead of bouncing between five apps.</p>
+        </article>
+        <article class="b-card">
+          <h3>AI, Without the Question Game</h3>
+          <p>Yes, we use AI — tailored to work with us, not against us. It skips the thousand questions and gets the job done right the first (and maybe second) time.</p>
+        </article>
+        <article class="b-card">
+          <h3>We Won't Break Your Groove</h3>
+          <p>Keep the card reader and paper-card photos you already trust — and we never ask for your supplier passwords.</p>
+        </article>
+        <article class="b-card">
+          <h3>Desk to Pocket</h3>
+          <p>Mac and Windows at the counter. iPhone, iPad, and Android on the road. Keeps working even when the shop Wi-Fi decides to take a nap.</p>
+        </article>
+        <article class="b-card">
+          <h3>No Bloatware. Period.</h3>
+          <p>We're not fans of bloatware, and we wouldn't inflict it on anyone else — so we don't do it. You get the tools that actually save you time.</p>
+        </article>
+      </div>
+
+      <div class="integrations-strip">
+        <div class="int-head">
+          <strong>Works with what you already use</strong>
+          <span>If there's a way to connect it, we can wire it in.</span>
+        </div>
+        <div class="int-pills">
+          <span>Google Workspace</span>
+          <span>Microsoft 365</span>
+          <span>Apple Business</span>
+          <span>Square</span>
+          <span>Stripe</span>
+          <span>Clover</span>
+          <span>PayPal &amp; Venmo</span>
+          <span>Distributors &amp; Suppliers</span>
+          <span class="int-pill-accent">+ Any Approved Connector</span>
+        </div>
+      </div>
+
+      <div class="security-bar">
+        <div class="sec-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M12 3l8 3.5V12c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V6.5L12 3z" />
+            <path d="M9 12l2 2 4-4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="sec-copy">
+          <strong>Security first — it's just a better way.</strong>
+          <p>We could bore you with how every milestone gets reviewed, patched, and reviewed again (trust us — a lot of coffee disappears, and we keep the local drive-thru busy). What matters is that SignumDesk arrives tuned, secure, and ready. If it isn't secure, it doesn't ship.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Options -->
+    <section id="options" class="container section-block">
+      <div class="section-head">
+        <div class="eyebrow">Your Rules</div>
+        <h2>Three simple ways in.</h2>
+        <p>Move at your pace and pick how hands-on you want us.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="plan-card plan-featured">
+          <div class="plan-tag">Most Popular</div>
+          <h3>Done For You</h3>
+          <p class="plan-lead">We build it, keep the lights on, back it up, and tweak it when you ask. You just run your shop.</p>
+          <ul>
+            <li>Tailored to your names, colors &amp; daily flow</li>
+            <li>Walkthrough with your actual team</li>
+            <li>Updates, backups &amp; a real human when needed</li>
+            <li>Take a full copy of your records anytime</li>
+          </ul>
+          <a href="#custom-brief" class="btn btn-primary btn-block">Start a Build</a>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-tag plan-tag-muted">Direct Ownership</div>
+          <h3>Your Account, We Tend It</h3>
+          <p class="plan-lead">Sits under your own name from day one. We handle the heavy lifting — easy to take the keys whenever you want.</p>
+          <ul>
+            <li>You own the account and records directly</li>
+            <li>We wire it up and keep it running smooth</li>
+            <li>Ready to stretch across more devices later</li>
+            <li>Take everything with you anytime</li>
+          </ul>
+          <a href="#custom-brief" class="btn btn-ghost btn-block">Talk With Us</a>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-tag plan-tag-muted">Off the Grid</div>
+          <h3>Straight on Your Computer</h3>
+          <p class="plan-lead">Lives privately on your Mac or Windows machine. No required monthly cloud bill to use your own tools.</p>
+          <ul>
+            <li>Runs locally on Mac or Windows</li>
+            <li>No ongoing monthly cloud fees required</li>
+            <li>One-click backups &amp; clean spreadsheet export</li>
+            <li>Pre-set around how your shop works</li>
+          </ul>
+          <a href="#custom-brief" class="btn btn-ghost btn-block">Ask About Desktop</a>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        <strong>Quoted plainly up front — why we don't list fixed prices here</strong>
+        <p>Every business asks for something different. A straightforward setup takes far less work than wiring in custom web lookups, live updates, or dedicated mobile apps — and forcing one flat price usually means overcharging simple jobs or adding surprise fees later. Tell us what you need, and you'll get one clear quote before any work starts. Priced for real small-business budgets, not corporate ones.</p>
+      </div>
+
+      <p class="honest-note">
+        <strong>Straight up — what's live today:</strong> Mac, Windows, and mobile browser versions run right now with custom names, connected workflows, and our first live web lookup (bowling ball specs). Connectors for Google Workspace, Microsoft 365, Apple Business, webhooks, smart helpers, extra web lookups, dedicated mobile apps, bill-pay links, and cross-device sync get wired to order.
+      </p>
+    </section>
+
+    <!-- Support -->
+    <section id="support" class="container section-block">
+      <div class="section-head">
+        <div class="eyebrow">Real People</div>
+        <h2>Real support, not ticket queues.</h2>
+        <p>Intentionally flexible — no call-center scripts, no disappearing after launch. When you need a hand, we won't leave you high and dry.</p>
+      </div>
+      <div class="support-grid">
+        <article class="b-card">
+          <h3>Direct Help</h3>
+          <p>Reach the person who actually built your setup. Plain answers, fixes, and real troubleshooting when something trips you up.</p>
+        </article>
+        <article class="b-card">
+          <h3>Ongoing Care</h3>
+          <p>When we manage it, we handle updates, backups, and small tweaks remotely — then confirm everything with you over video chat or in person.</p>
+        </article>
+        <article class="b-card">
+          <h3>Room to Grow</h3>
+          <p>Ready for a new connection, smart helper, web lookup, or mobile app later? Quoted plainly before we touch a thing.</p>
+        </article>
+        <article class="b-card">
+          <h3>Remote or Local</h3>
+          <p>Fast remote help wherever you are — plus in-person visits around Bel Air and Harford County when a setup needs hands on the counter.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How Working Together Goes -->
+    <section id="process" class="container section-block">
+      <div class="section-head">
+        <div class="eyebrow">Simple Start</div>
+        <h2>How it actually works.</h2>
+        <p>No six-month discovery phase — just four plain steps from idea to daily use.</p>
+      </div>
+      <div class="flow-grid">
+        <div class="flow-step">
+          <div class="flow-num">STEP 1</div>
+          <h3>Quick Chat</h3>
+          <p>Tell us what slows your day down and what already works. No buzzwords required.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">STEP 2</div>
+          <h3>We Shape Your Screens</h3>
+          <p>We tailor the labels, cards, colors, and tools around your brief and send a plain quote up front.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">STEP 3</div>
+          <h3>Click Through &amp; Tweak</h3>
+          <p>Test it with safe sample data first. Tell us what feels off and we tighten it up.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">STEP 4</div>
+          <h3>Go Live &amp; Keep Tuning</h3>
+          <p>Move onto your real work — and adjust anything later as your business grows.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- More Tools -->
+    <section id="suite" class="container section-block">
+      <div class="section-head">
+        <div class="eyebrow">Keep It Lean</div>
+        <h2>Better together, or separate — your choice.</h2>
+      </div>
+      <div class="suite-grid">
+        <div class="suite-card">
+          <div class="suite-chip chip-teal">Daily Home</div>
+          <h3>SignumDesk</h3>
+          <p>The frame behind it all — customers, custom cards, calendar, stock, orders, quotes, payments, and notes under your brand.</p>
+        </div>
+        <div class="suite-card">
+          <div class="suite-chip chip-brass">Private Books</div>
+          <h3>SignumLedger</h3>
+          <p>Locked bookkeeping on your own computer. Pulls in your totals cleanly — no linking bank logins or monthly fees.</p>
+        </div>
+        <div class="suite-card">
+          <div class="suite-chip chip-teal">Custom Builds</div>
+          <h3>Whatever You Need Next</h3>
+          <p>Got a unique workflow standard apps miss? Those are usually our favorite builds.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ + Wink -->
+    <section id="faq" class="container section-block">
+      <div class="section-head">
+        <div class="eyebrow">Quick Answers</div>
+        <h2>Questions people usually ask first.</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Can I bring over my old spreadsheets or paper cards?</summary>
+          <p>Yes. Existing customer and stock lists can be imported, and if you still trust your paper cards, you can keep snapping photos of them right alongside your digital records.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Will my team have to relearn everything?</summary>
+          <p>No. We name the tabs and buttons after the words your shop already uses and hide anything you don't touch — so it feels familiar on day one.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What happens if I outgrow it or want to leave?</summary>
+          <p>Your records stay yours. You can export a full clean backup or spreadsheet anytime and move on with zero friction.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How fast can we get started?</summary>
+          <p>Because the core frame is already built, simple setups move fast. Once you tell us what you need, we'll give you an honest timeline alongside your quote.</p>
+        </details>
+      </div>
+      <p class="not-for-wink">
+        <strong>Who this probably isn't for:</strong> If you're shopping for a 400-feature platform with three account managers and a quarterly slide deck, we're not your crew. If you want something lean that fits your day and just works, let's talk.
+      </p>
+    </section>
+
+    <!-- Interactive Custom Brief Builder -->
+    <section id="custom-brief" class="container section-block">
+      <div class="brief-shell">
+        <div class="brief-intro">
+          <div class="eyebrow">No Sales Pitch</div>
+          <h2>Tell us what you want to make easier.</h2>
+          <p>We make business dreams come true — not like the mouse company (which legally we won't name, and we don't have a theme park), but we do pretty cool stuff. Drop a few honest lines below — no account, no drip emails, just a real person in Maryland reading it.</p>
+          <div class="brief-meta">
+            <div><strong>Email:</strong> scott@legacycomputingservices.com</div>
+            <div><strong>Shop:</strong> Bel Air, Maryland</div>
+          </div>
+        </div>
+
+        <form id="briefForm" class="brief-form">
+          <div class="form-row-2">
+            <label>
+              Business Name
+              <input type="text" id="bfName" placeholder="e.g. Harbor Bike Shop" />
+            </label>
+            <label>
+              Type of Business
+              <input type="text" id="bfType" placeholder="e.g. Pro Shop, Florist, HVAC" />
+            </label>
+          </div>
+          <div class="form-row-2">
+            <label>
+              What do you call customers?
+              <input type="text" id="bfCustomers" placeholder="e.g. Bowlers, Clients, Riders" />
+            </label>
+            <label>
+              What sizes or options do you track?
+              <input type="text" id="bfSizes" placeholder="e.g. 12–16 lb, S–XL, Standard" />
+            </label>
+          </div>
+          <label>
+            What details belong on each customer's card?
+            <input type="text" id="bfFields" placeholder="e.g. Model, Finish, Measurements, Preferred Contact, Notes" />
+          </label>
+          <label>
+            What slows your day down that you'd love to fix first?
+            <textarea id="bfKeep" rows="2" placeholder="Retyping paper cards, chasing quotes, bouncing between tabs…"></textarea>
+          </label>
+
+          <div class="brief-actions">
+            <button type="button" id="copyBriefBtn" class="btn btn-ghost">Copy Answers</button>
+            <a id="emailBriefLink" class="btn btn-primary" href="mailto:scott@legacycomputingservices.com?subject=SignumDesk%20Custom%20Setup">Send It Over →</a>
+          </div>
+          <p id="briefNotice" class="brief-notice" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SignumDesk</strong> · Built quietly by <strong>Legacy Computing Services LLC</strong> © 2026
+      </div>
+      <div class="footer-links">
+        <span>Bowling ball catalog: <a href="https://www.bowwwl.com" target="_blank" rel="noopener noreferrer">Data provided by bowwwl.com</a></span>
+        <span>·</span>
+        <a href="../">Legacy Computing Home</a>
+        <span>·</span>
+        <a href="../privacy.html">Privacy</a>
+        <span>·</span>
+        <a href="mailto:scott@legacycomputingservices.com">Email Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="shotLightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-inner">
+      <button type="button" id="lightboxClose" class="btn btn-ghost btn-sm lightbox-close" aria-label="Close screenshot">✕ Close</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCap"></p>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js?v=3"></script>
+</body>
+</html>

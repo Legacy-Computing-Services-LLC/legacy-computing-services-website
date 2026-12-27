@@ -656,14 +656,67 @@ code {
   text-transform: uppercase;
   color: var(--brass);
 }
-.local-note {
-  margin: 14px auto 0;
-  max-width: 720px;
-  text-align: center;
-  font-size: 13.5px;
+.local-section {
+  padding-top: 32px;
+}
+.local-banner {
+  margin: 0 auto;
+  max-width: 960px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 28px 32px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--brass) 45%, transparent);
+  background:
+    radial-gradient(circle at 92% 20%, color-mix(in srgb, var(--brass) 16%, transparent), transparent 52%),
+    var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+.local-copy {
+  max-width: 640px;
+}
+.local-copy .eyebrow {
+  margin-bottom: 10px;
+}
+.local-copy h2 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+.local-copy h2 span {
+  color: var(--brass);
+}
+.local-copy p {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
   color: var(--text-sub);
 }
-.local-note strong {
+.local-badge {
+  flex-shrink: 0;
+  text-align: center;
+  padding: 16px 20px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
+  background: var(--brass-soft);
+}
+.local-badge strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.local-badge span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 600;
   color: var(--brass);
 }
 
@@ -1104,6 +1157,8 @@ code {
 
 @media (max-width: 600px) {
   .mock-bar { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .local-banner { flex-direction: column; align-items: flex-start; padding: 22px; gap: 16px; }
+  .local-badge { width: 100%; text-align: left; }
   .flow-grid, .support-grid, .benefit-grid, .pricing-grid, .suite-grid, .shots-grid, .form-row-2, .pv-fields { grid-template-columns: 1fr; }
   .compare-row { grid-template-columns: 1fr; }
   .compare-head { display: none; }

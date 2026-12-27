@@ -18,7 +18,7 @@ const ALLOWED_ORIGINS = new Set([
 const CATALOG = {
   speculum_pro: {
     sku: 'speculum_pro',
-    name: 'Speculum Form Pro — Lifetime License',
+    name: 'SignumForm Pro — Lifetime License',
     amount: '59.99',
     currency: 'USD',
   },
@@ -283,7 +283,7 @@ async function handleCreateOrder(request, env) {
       ],
       application_context: {
         shipping_preference: 'NO_SHIPPING',
-        brand_name: 'Speculum Form',
+        brand_name: 'SignumForm',
       },
     }),
   });
@@ -330,7 +330,7 @@ async function handleCreateOrder(request, env) {
 async function fulfillSpeculumOrder(env, {
   orderId,
   sku = CATALOG.speculum_pro.sku,
-  buyerName = 'Speculum Form Coach',
+  buyerName = 'SignumForm Coach',
   licenseEmail,
   payerEmail = '',
   paidAmountStr = CATALOG.speculum_pro.amount,
@@ -368,7 +368,7 @@ async function fulfillSpeculumOrder(env, {
   }
 
   const finalEmail = clip(existing?.buyer_email || licenseEmail || payerEmail, 200).toLowerCase();
-  const finalName = clip(existing?.buyer_name || buyerName || 'Speculum Form Coach', 200);
+  const finalName = clip(existing?.buyer_name || buyerName || 'SignumForm Coach', 200);
   const finalSku = existing?.sku || sku || CATALOG.speculum_pro.sku;
 
   const licenseKey = await signProLicenseKey({
@@ -540,7 +540,7 @@ async function fulfillSpeculumOrder(env, {
   await env.DB.prepare(
     `INSERT INTO product_licenses
      (id, customer_email, product_sku, product_name, brand, tier, seats, license_key, status, provider, provider_ref, amount_cents, currency, download_url, purchased_at, expires_at, notes)
-     VALUES (?, ?, ?, ?, 'Speculum Form by Legacy Computing', 'Lifetime', 1, ?, 'active', ?, ?, ?, ?, 'https://legacycomputingservices.com/speculum-form/', ?, '', '')
+     VALUES (?, ?, ?, ?, 'SignumForm by Legacy Computing', 'Lifetime', 1, ?, 'active', ?, ?, ?, ?, 'https://legacycomputingservices.com/signum-form/', ?, '', '')
      ON CONFLICT(id) DO UPDATE SET
        customer_email = excluded.customer_email,
        license_key = excluded.license_key,
@@ -640,12 +640,12 @@ async function handleStripeCreateSession(request, env) {
     billing_address_collection: 'auto',
     metadata,
     payment_intent_data: {
-      statement_descriptor_suffix: 'SPECULUMFORM',
+      statement_descriptor_suffix: 'SIGNUMFORM',
       description: item.name,
       metadata,
     },
-    success_url: 'https://legacycomputingservices.com/speculum-form/checkout.html?stripe=success&session_id={CHECKOUT_SESSION_ID}',
-    cancel_url: 'https://legacycomputingservices.com/speculum-form/checkout.html?stripe=cancelled',
+    success_url: 'https://legacycomputingservices.com/signum-form/checkout.html?stripe=success&session_id={CHECKOUT_SESSION_ID}',
+    cancel_url: 'https://legacycomputingservices.com/signum-form/checkout.html?stripe=cancelled',
   };
 
   const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
@@ -703,7 +703,7 @@ async function handleStripeConfirmSession(request, env) {
 
   const meta = session.metadata || {};
   if (meta.product !== 'speculum_form') {
-    return jsonResponse(request, { ok: false, error: 'Stripe session does not belong to Speculum Form.' }, 400);
+    return jsonResponse(request, { ok: false, error: 'Stripe session does not belong to SignumForm.' }, 400);
   }
   if (session.payment_status !== 'paid') {
     return jsonResponse(request, { ok: false, error: 'Stripe payment has not settled yet.' }, 402);
@@ -726,7 +726,7 @@ async function handleStripeConfirmSession(request, env) {
     return jsonResponse(request, { ok: false, error: 'No buyer email found on Stripe session.' }, 400);
   }
 
-  const buyerName = clip(meta.buyerName || session.customer_details?.name || 'Speculum Form Coach', 200);
+  const buyerName = clip(meta.buyerName || session.customer_details?.name || 'SignumForm Coach', 200);
   const paymentIntentId = clip(
     typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id || '',
     128
@@ -823,7 +823,7 @@ async function handleStripeWebhook(request, env) {
     return jsonResponse(request, { ok: true, ignored: true, reason: 'missing_email' });
   }
 
-  const buyerName = clip(meta.buyerName || session.customer_details?.name || 'Speculum Form Coach', 200);
+  const buyerName = clip(meta.buyerName || session.customer_details?.name || 'SignumForm Coach', 200);
   const paymentIntentId = clip(
     typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id || '',
     128
@@ -997,7 +997,7 @@ async function handleCaptureOrder(request, env) {
   const payerSurname = clip(captureData?.payer?.name?.surname, 100);
   const payerFullName = `${payerGiven} ${payerSurname}`.trim();
   const buyerName = clip(
-    existing?.buyer_name || incomingName || payerFullName || 'Speculum Form Coach',
+    existing?.buyer_name || incomingName || payerFullName || 'SignumForm Coach',
     200
   );
 

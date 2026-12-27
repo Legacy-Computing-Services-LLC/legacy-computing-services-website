@@ -1,6 +1,6 @@
 /**
  * Unified Customer Account API handlers for Legacy Computing Services LLC
- * and its family of brands (Legacy Bowling Academy, Sera, OwnLedger, Speculum Form,
+ * and its family of brands (Legacy Bowling Academy, Sera, OwnLedger, SignumForm,
  * Prism Bowling, Legacy Creations).
  *
  * Security model:
@@ -45,8 +45,8 @@ const BRAND_META = {
     portalUrl: 'https://legacycomputingservices.com/account/',
   },
   speculum: {
-    name: 'Speculum Form by Legacy Computing',
-    fromName: 'Speculum Form — Legacy Computing Services',
+    name: 'SignumForm by Legacy Computing',
+    fromName: 'SignumForm — Legacy Computing Services',
     portalUrl: 'https://legacycomputingservices.com/account/',
   },
 };
@@ -486,7 +486,7 @@ async function queryCustomerSummary(db, email) {
       licenses.push({
         id: `speculum-${row.order_id}`,
         sku: row.sku || 'speculum_pro',
-        productName: 'Speculum Form Pro',
+        productName: 'SignumForm Pro',
         brand: 'Legacy Computing Services',
         tier: 'Lifetime',
         seats: 1,
@@ -496,7 +496,7 @@ async function queryCustomerSummary(db, email) {
         orderRef: row.order_id,
         amountUsd: parseMoney(row.amount_usd),
         currency: row.currency || 'USD',
-        downloadUrl: 'https://legacycomputingservices.com/speculum-form/',
+        downloadUrl: 'https://legacycomputingservices.com/signum-form/',
         purchasedAt: row.completed_at || row.created_at || '',
         expiresAt: '',
       });

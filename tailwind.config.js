@@ -4,6 +4,7 @@ module.exports = {
     './*.html',
     './prism/*.html',
     './speculum-form/*.html',
+    './signum-form/*.html',
     './account/*.html',
     './account/*.js',
     './js/*.js',

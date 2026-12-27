@@ -122,12 +122,12 @@ const SKU_CATALOG = {
   },
   speculum_pro: {
     sku: 'speculum_pro',
-    productName: 'Speculum Form Pro',
-    brand: 'Speculum Form by Legacy Computing',
+    productName: 'SignumForm Pro',
+    brand: 'SignumForm by Legacy Computing',
     tier: 'Lifetime',
     seraTier: null,
     defaultSeats: 1,
-    downloadUrl: 'https://legacycomputingservices.com/speculum-form/',
+    downloadUrl: 'https://legacycomputingservices.com/signum-form/',
     perpetual: true,
   },
 };

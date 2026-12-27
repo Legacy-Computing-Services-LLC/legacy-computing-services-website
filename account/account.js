@@ -196,8 +196,8 @@
         {
           id: 'demo-sf',
           sku: 'speculum_pro',
-          productName: 'Speculum Form Pro',
-          brand: 'Speculum Form by Legacy Computing',
+          productName: 'SignumForm Pro',
+          brand: 'SignumForm by Legacy Computing',
           tier: 'Lifetime',
           seats: 1,
           licenseKey: 'SFPRO-SAMPLE-DEMO.ONLY',
@@ -206,7 +206,7 @@
           orderRef: 'PAYPAL-DEMO-SF01',
           amountUsd: 59.99,
           currency: 'USD',
-          downloadUrl: 'https://legacycomputingservices.com/speculum-form/',
+          downloadUrl: 'https://legacycomputingservices.com/signum-form/',
           purchasedAt: '2026-09-14T20:05:00Z',
           expiresAt: '',
         },
@@ -259,14 +259,14 @@
           issuedOn: '2026-09-14',
           dueOn: '2026-09-14',
           paidOn: '2026-09-14',
-          packageName: 'Speculum Form Pro — Lifetime License',
+          packageName: 'SignumForm Pro — Lifetime License',
           paymentMethod: 'PayPal',
           subtotal: 59.99,
           tax: 0,
           total: 59.99,
           paymentLink: '',
           items: [
-            { description: 'Speculum Form Pro — Lifetime License', qty: '1', unitPrice: '59.99' },
+            { description: 'SignumForm Pro — Lifetime License', qty: '1', unitPrice: '59.99' },
           ],
         },
       ],
@@ -389,9 +389,9 @@
         {
           id: 'tl-6',
           brand: 'software',
-          brandLabel: 'Speculum Form by Legacy Computing',
+          brandLabel: 'SignumForm by Legacy Computing',
           type: 'license',
-          title: 'Speculum Form Pro (Lifetime)',
+          title: 'SignumForm Pro (Lifetime)',
           summary: 'Software license active',
           status: 'active',
           date: '2026-09-14T20:05:00Z',
@@ -791,7 +791,7 @@
       panel.appendChild(
         emptyState(
           'No software licenses found',
-          'Purchases of Sera, OwnLedger, Speculum Form, or Prism made with this email will appear here automatically.',
+          'Purchases of Sera, OwnLedger, SignumForm, or Prism made with this email will appear here automatically.',
           'https://legacycomputingservices.com/#software',
           'Browse Legacy Software'
         )

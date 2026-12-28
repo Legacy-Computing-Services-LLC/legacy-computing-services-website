@@ -1116,7 +1116,8 @@
       return (
         parsed.protocol === "https:" &&
         (parsed.hostname === "apps.apple.com" ||
-          parsed.hostname === "chromewebstore.google.com") &&
+          parsed.hostname === "chromewebstore.google.com" ||
+          parsed.hostname === "addons.mozilla.org") &&
         !parsed.port &&
         !parsed.username &&
         !parsed.password
@@ -1207,6 +1208,17 @@
         url: isAllowedStoreUrl(siteDl.chromeWebStore) ? siteDl.chromeWebStore : "",
         ver: "",
         badgeOverride: "Live · Web Store",
+        metaNote: "Auto-connects with Sera Desktop",
+        sha: "",
+      },
+      {
+        key: "firefoxAmo",
+        title: "Firefox Extension",
+        subtitle: "Firefox 142+ (Desktop)",
+        buttonLabel: "Get for Firefox",
+        url: isAllowedStoreUrl(siteDl.firefoxAmo) ? siteDl.firefoxAmo : "",
+        ver: "",
+        badgeOverride: "Live · AMO",
         metaNote: "Auto-connects with Sera Desktop",
         sha: "",
       },

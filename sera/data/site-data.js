@@ -23,6 +23,7 @@ window.SERA_SITE_DATA = {
       winArm64: "",
       iosAppStore: "https://apps.apple.com/us/app/id6849968017",
       chromeWebStore: "https://chromewebstore.google.com/detail/kmfenpieacdcijfjlmannldagjkomalc",
+      firefoxAmo: "https://addons.mozilla.org/addon/sera-password-manager/",
     },
     siteUrl: "https://legacycomputingservices.com/sera/",
     contactEmail: "scott@legacycomputingservices.com",
@@ -301,11 +302,11 @@ window.SERA_SITE_DATA = {
     },
     {
       name: "Firefox Add-ons",
-      status: "In Review",
-      statusKind: "ready",
+      status: "Live",
+      statusKind: "built",
       target: "Firefox 142+ (Desktop)",
       summary:
-        "Passed automated checks and submitted with full source code for Mozilla review.",
+        "One-click install from Mozilla Add-ons. Fills passwords, passkeys, and 2FA codes, and unlocks with Sera Desktop.",
       highlight: "",
     },
     {
@@ -349,7 +350,7 @@ window.SERA_SITE_DATA = {
       items: [
         "iPhone & iPad app live on the Apple App Store (v1.0.6 update queued)",
         "Chrome Web Store extension live with one-click install",
-        "Firefox Add-ons (AMO) submitted (0 validator errors) — pending review",
+        "Firefox Add-ons (AMO) extension live with one-click install",
         "Edge Add-ons registered — waiting on Microsoft company vetting",
       ],
     },
@@ -413,7 +414,7 @@ window.SERA_SITE_DATA = {
       id: "faq-status",
       question: "Can I try SERA today?",
       answer:
-        "Yes! Windows & notarized Mac desktop apps (v1.0.19 with bundled Safari extension), the iPhone & iPad app on the Apple App Store, and the Chrome Web Store extension are all live today with a 14-day free trial. Firefox is pending Mozilla review, and Edge + Windows publisher signing are waiting on Microsoft verification.",
+        "Yes! Windows & notarized Mac desktop apps (with bundled Safari extension), the iPhone & iPad app on the Apple App Store, the Chrome Web Store extension, and the Firefox Add-ons extension are all live today with a 14-day free trial. Edge + Windows publisher signing are waiting on Microsoft verification.",
     },
   ],
 };

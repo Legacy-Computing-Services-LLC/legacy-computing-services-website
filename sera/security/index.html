@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SERA Security Architecture &amp; Whitepaper | Legacy Computing Services LLC</title>
+  <meta
+    name="description"
+    content="Honest technical overview of SERA's zero-knowledge architecture: Argon2id + optional 128-bit Backup Card, HKDF-SHA256, AES-256-GCM, Space isolation, QR X25519 sign-in, Sera Drops URL fragments, threat model, and verification status."
+  />
+  <link rel="canonical" href="https://legacycomputingservices.com/sera/security/" />
+  <meta property="og:title" content="SERA Security Architecture &amp; Whitepaper" />
+  <meta
+    property="og:description"
+    content="Transparent cryptographic &amp; threat-model documentation for SERA by Legacy Computing Services LLC."
+  />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://legacycomputingservices.com/sera/security/" />
+  <meta property="og:image" content="https://legacycomputingservices.com/sera/assets/icon-512.png" />
+  <meta name="theme-color" content="#0B132B" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <link rel="icon" href="../assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../styles.css?v=3" />
+  <style>
+    .wp-hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .wp-hero-title {
+      font-family: var(--font-display, "Cinzel", Georgia, serif);
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      line-height: 1.18;
+      margin: 10px 0 16px;
+      color: var(--text-primary, #f8fafc);
+    }
+    .wp-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .wp-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--accent-cyan-bright, #22d3ee);
+    }
+    .wp-pill-amber {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #fbbf24;
+    }
+    .wp-toc {
+      margin: 28px 0 0;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .wp-toc-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan-bright, #22d3ee);
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+    .wp-toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 6px 24px;
+      font-size: 0.9rem;
+    }
+    .wp-toc a {
+      color: var(--text-secondary, #cbd5e1);
+      text-decoration: none;
+    }
+    .wp-toc a:hover {
+      color: var(--accent-cyan-bright, #22d3ee);
+      text-decoration: underline;
+    }
+    .container.wp-prose {
+      max-width: var(--container-max, 1180px);
+      line-height: 1.7;
+      color: var(--text-secondary, #cbd5e1);
+    }
+    .wp-prose > p:not(.eyebrow),
+    .wp-prose > ul,
+    .wp-prose > ol,
+    .wp-prose > .wp-flow,
+    .wp-prose > .wp-callout {
+      max-width: 860px;
+    }
+    .wp-prose > .wp-grid-2,
+    .wp-prose > .wp-table-wrap {
+      max-width: 1040px;
+    }
+    .wp-prose p {
+      margin: 0 0 14px;
+    }
+    .wp-prose ul, .wp-prose ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+    .wp-prose li {
+      margin-bottom: 8px;
+    }
+    .wp-prose code {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 0.85em;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 5px;
+      padding: 1px 5px;
+      margin: 0 1px;
+      color: var(--accent-cyan-bright, #22d3ee);
+      word-break: break-word;
+    }
+    .wp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      margin-top: 22px;
+    }
+    .wp-actions-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted, #94a3b8);
+    }
+    @media (max-width: 640px) {
+      .wp-hero {
+        padding: 40px 0 32px;
+      }
+      .wp-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    .wp-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 22px 0;
+    }
+    .wp-flow-step {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--bg-surface, #131d36);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .wp-flow-step > strong:first-child {
+      display: block;
+      color: var(--text-primary, #f8fafc);
+      margin-bottom: 4px;
+      font-size: 0.96rem;
+    }
+    .wp-flow-arrow {
+      text-align: center;
+      color: var(--accent-cyan-bright, #22d3ee);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .wp-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .wp-card {
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--bg-surface, #131d36);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .wp-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.02rem;
+      color: var(--text-primary, #f8fafc);
+    }
+    .wp-card-good {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .wp-card-warn {
+      border-color: rgba(245, 158, 11, 0.38);
+    }
+    .wp-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(15, 23, 42, 0.65);
+    }
+    .wp-table {
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    .wp-table th, .wp-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      vertical-align: top;
+      color: var(--text-secondary, #cbd5e1);
+    }
+    .wp-table th {
+      color: var(--text-primary, #f8fafc);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(19, 29, 54, 0.9);
+    }
+    .wp-table tr:last-child td {
+      border-bottom: none;
+    }
+    .wp-callout {
+      padding: 18px 20px;
+      border-radius: 12px;
+      border-left: 3px solid var(--accent-cyan, #06b6d4);
+      background: rgba(6, 182, 212, 0.08);
+      margin: 18px 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary, #cbd5e1);
+    }
+    .wp-callout-amber {
+      border-left-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .wp-disclosure-box {
+      padding: 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: var(--bg-surface, #131d36);
+      max-width: 680px;
+    }
+    .wp-disclosure-email {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 0.95rem;
+      color: var(--accent-cyan-bright, #22d3ee);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+    .wp-back-link {
+      display: flex;
+      width: fit-content;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-cyan-bright, #22d3ee);
+      text-decoration: none;
+      margin-bottom: 14px;
+    }
+    .wp-back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Header (matches /sera/index.html) -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../#hero" id="brand-home-link" aria-label="SERA home">
+        <img
+          src="../assets/sera-logo.png"
+          alt="SERA Shield Emblem"
+          width="38"
+          height="38"
+          class="brand-logo"
+        />
+        <span class="brand-wordmark">
+          <span class="brand-name">SERA</span>
+          <span class="brand-sub">Legacy Computing</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../#features">Features</a>
+        <a href="../#legacy">Sera Legacy</a>
+        <a href="../#pricing">Pricing</a>
+        <a href="../#security">Privacy</a>
+        <a href="../#platforms">Platforms</a>
+        <a href="../#downloads">Downloads</a>
+        <a href="../#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="staging-tag">Security</span>
+        <a href="../#downloads" class="btn btn-primary btn-sm">Download</a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Down Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer-links" aria-label="Mobile navigation">
+      <a href="../#features">Features</a>
+      <a href="../#legacy">Sera Legacy</a>
+      <a href="../#pricing">Pricing</a>
+      <a href="../#security">Privacy</a>
+      <a href="../#platforms">Platforms</a>
+      <a href="../#downloads">Downloads</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+    <div class="mobile-drawer-foot">
+      <span class="staging-tag">Security Whitepaper</span>
+      <a href="../#downloads" class="btn btn-primary">Download</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="wp-hero band-navy">
+      <div class="container">
+        <a href="../#security" class="wp-back-link">← Back to SERA</a>
+        <p class="eyebrow">Legacy Computing Services LLC · Technical Reference</p>
+        <h1 class="wp-hero-title">SERA Security Architecture &amp; Whitepaper</h1>
+        <p class="section-lead" style="max-width: 760px;">
+          Plain-English transparency paired with exact cryptographic specifications—written for
+          everyday families who want peace of mind and security engineers who want to inspect every
+          assumption.
+        </p>
+        <div class="wp-meta">
+          <span class="wp-pill">Argon2id · 64 MiB</span>
+          <span class="wp-pill">AES-256-GCM · 96-bit Nonce</span>
+          <span class="wp-pill">HKDF-SHA256 &amp; X25519</span>
+          <span class="wp-pill wp-pill-amber">Active Development · Preview</span>
+        </div>
+
+        <div class="wp-actions">
+          <a
+            href="./SERA-Security-Architecture-Whitepaper.pdf"
+            download="SERA-Security-Architecture-Whitepaper.pdf"
+            class="btn btn-primary"
+            id="download-whitepaper-pdf"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download PDF
+          </a>
+          <span class="wp-actions-meta">PDF · 5 pages · 299 KB · Updated December 2026</span>
+        </div>
+
+        <nav class="wp-toc" aria-label="Whitepaper sections">
+          <p class="wp-toc-title">Contents</p>
+          <ol>
+            <li><a href="#overview">Zero-Knowledge Overview</a></li>
+            <li><a href="#key-hierarchy">Key Hierarchy &amp; Derivation</a></li>
+            <li><a href="#encryption">Encryption at Rest &amp; In Transit</a></li>
+            <li><a href="#server-visibility">What Our Sync Server Can &amp; Cannot See</a></li>
+            <li><a href="#qr-and-drops">QR Sign-In &amp; Sera Drops</a></li>
+            <li><a href="#threat-model">Threat Model &amp; Failure Modes</a></li>
+            <li><a href="#verification">Verification &amp; Audit Status</a></li>
+            <li><a href="#disclosure">Contact &amp; Vulnerability Disclosure</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 1. Zero-Knowledge Overview -->
+    <section class="section-band band-alt" id="overview" aria-labelledby="overview-heading">
+      <div class="container wp-prose">
+        <p class="eyebrow">Section 1</p>
+        <h2 class="section-heading" id="overview-heading">Zero-Knowledge Architecture Summary</h2>
+        <p>
+          Every password, credit card, ID number, TOTP authenticator secret, synced passkey private
+          key, secure note, and sub-collection name inside SERA is encrypted <strong>directly on your
+          device</strong> before it is written to local storage or sent to the sync server.
+        </p>
+        <p>
+          Our servers only ever hold ciphertext envelopes, authentication verifiers derived from a
+          separate key branch, and the routing metadata required to sync accounts across your
+          devices and enforce Row-Level Security (RLS). Neither your Master Password nor your
+          optional 128-bit Backup Card ever leaves your device.
+        </p>
+        <div class="wp-grid-2">
+          <div class="wp-card">
+            <h3>Offline-First Vault</h3>
+            <p style="margin: 0; font-size: 0.92rem;">
+              Desktop keeps an encrypted local mirror so you can unlock, view, copy, and export your
+              existing credentials even when offline or if our servers are unreachable.
+            </p>
+          </div>
+          <div class="wp-card">
+            <h3>Zero Vendor Lock-In</h3>
+            <p style="margin: 0; font-size: 0.92rem;">
+              Export encrypted JSON backups, formula-safe CSV logins, or printable HTML Emergency
+              Kits anytime—and optionally self-host your own Supabase sync backend.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Key Hierarchy -->
+    <section class="section-band band-deep" id="key-hierarchy" aria-labelledby="keys-heading">
+      <div class="container wp-prose">
+        <p class="eyebrow">Section 2</p>
+        <h2 class="section-heading" id="keys-heading">Key Hierarchy &amp; Derivation</h2>
+        <p>
+          SERA supports two sign-in modes: a <strong>Password-Only</strong> mode (default for new
+          accounts using sentinel <code>SERA-PW-ONLY</code>) and an optional <strong>Two-Secret
+          Key Derivation</strong> mode combining your Master Password with a <strong>128-bit
+          printable Backup Card</strong> (16 random bytes encoded in 26 Base32 characters:
+          <code>SR-XXXXX-XXXXX-XXXXX-XXXXX-XXXXXX</code>).
+        </p>
+
+        <div class="wp-flow" aria-label="SERA Key Hierarchy Diagram">
+          <div class="wp-flow-step">
+            <strong>1. User Inputs (Never Sent to Server)</strong>
+            Normalized email + NFKC-normalized Master Password + optional 128-bit Backup Card
+            (<code>SR-...</code>), joined with null-byte separators.
+          </div>
+          <div class="wp-flow-arrow">↓ Argon2id (64 MiB memory, 3 iterations, 1 thread, 16-byte CSPRNG salt)</div>
+          <div class="wp-flow-step">
+            <strong>2. 256-bit Master Seed</strong>
+            Computed client-side via <code>hash-wasm</code> (Desktop/Web) and
+            <code>libsodium</code> <code>Argon2ID13</code> (iOS). Input buffers are zeroed after
+            derivation.
+          </div>
+          <div class="wp-flow-arrow">↓ HKDF-SHA256 (domain-separated info strings, same 16-byte salt)</div>
+          <div class="wp-flow-step">
+            <strong>3. Master Encryption Key &amp; Server Auth Hash</strong>
+            <code>sera-v1-master-encryption-key</code> derives <strong>masterKey</strong> (AES-256-GCM,
+            never leaves device).<br />
+            <code>sera-v1-server-auth-hash</code> derives <strong>authHash</strong> (sent only for
+            authentication; omitted from client SELECT grants).
+          </div>
+          <div class="wp-flow-arrow">↓ Direct AES-256-GCM Key Wrapping (12-byte random IV)</div>
+          <div class="wp-flow-step">
+            <strong>4. Independent Random 256-bit Vault Keys</strong>
+            <strong>vaultKey</strong> (general personal vault) and
+            <strong>privateVaultKey</strong> (Legacy exclusion / Keep Private &amp; v2 RSA private
+            key wrap) are independently generated random 256-bit keys—not derived via HKDF from each
+            other—so excluding <code>privateVaultKey</code> from Legacy bundles keeps it
+            cryptographically isolated.
+          </div>
+          <div class="wp-flow-arrow">↓ RSA-2048-OAEP-SHA256 Per-Member Wrapping</div>
+          <div class="wp-flow-step">
+            <strong>5. Shared Space Keys (<code>orgKey</code>)</strong>
+            Each shared Space generates its own independent random 256-bit <code>orgKey</code>,
+            wrapped individually under each member's RSA-2048 public key. On member removal, Desktop
+            rotates to a fresh random <code>orgKey</code> and re-encrypts the Space's collections and
+            items.
+          </div>
+        </div>
+
+        <div class="wp-callout wp-callout-amber">
+          <strong>Honest implementation note (iOS parity):</strong> Desktop encrypts personal
+          <em>Exclude from Legacy</em> (<code>keep_private</code>) items strictly under
+          <code>privateVaultKey</code> and never puts <code>privateVaultKey</code> into Legacy
+          contact or Sealed Legacy Card bundles. On the current iOS release,
+          <code>privateVaultKey</code> is generated, unwrapped, and used to protect the v2 RSA
+          private key—but personal items on iOS are currently still encrypted under
+          <code>vaultKey</code>. The iOS app now surfaces an in-app notice on <em>Exclude from
+          Legacy</em> items and Legacy setup screens explaining this plainly until full
+          cross-platform <code>privateVaultKey</code> item parity ships.
+        </div>
+
+        <p>
+          <strong>Planned v2 key-wrap hardening:</strong> Under <code>masterKey</code>, both
+          <code>vaultKey</code> and <code>privateVaultKey</code> are wrapped with AES-256-GCM
+          using a fresh random 12-byte IV per wrap and no AAD today. Adding explicit AAD (for
+          example, <code>sera-v2-vault-key-wrap:&lt;userId&gt;</code>) to those key wraps is
+          tracked as a planned future v2 hardening step.
+        </p>
+
+        <p>
+          Optional Desktop recovery mechanisms also use Argon2id + HKDF-SHA256: the <strong>256-bit
+          Recovery Key</strong> (64 MiB memory, t=3, p=1), <strong>Family Transfer
+          Codes</strong> (16 MiB memory, t=2, p=1), and <strong>Sealed Legacy Access
+          Cards</strong> (64 MiB memory, t=3, p=1).
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Encryption at Rest & In Transit -->
+    <section class="section-band band-alt" id="encryption" aria-labelledby="enc-heading">
+      <div class="container wp-prose">
+        <p class="eyebrow">Section 3</p>
+        <h2 class="section-heading" id="enc-heading">Encryption at Rest &amp; In Transit</h2>
+        <p>
+          All client-to-server traffic runs strictly over HTTPS/TLS. At rest inside Supabase
+          PostgreSQL and local encrypted caches, every vault record uses <strong>AES-256-GCM</strong>
+          with a fresh random <strong>12-byte (96-bit) nonce</strong> and a <strong>128-bit
+          authentication tag</strong> appended to the ciphertext.
+        </p>
+
+        <div class="wp-table-wrap">
+          <table class="wp-table">
+            <thead>
+              <tr>
+                <th>Encrypted Object</th>
+                <th>Cipher / Wrapping</th>
+                <th>Envelope</th>
+                <th>Associated Data (AAD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>vault_items</code> (v2)</td>
+                <td>AES-256-GCM (12-byte random IV)</td>
+                <td><code>v2.&lt;b64(ct||tag)&gt;</code></td>
+                <td><code>sera-item-v2:&lt;id&gt;:&lt;org:orgId|user:ownerId&gt;:&lt;itemType&gt;</code></td>
+              </tr>
+              <tr>
+                <td><code>collections</code> (v2)</td>
+                <td>AES-256-GCM under parent <code>orgKey</code></td>
+                <td><code>v2.&lt;b64(ct||tag)&gt;</code></td>
+                <td><code>sera-collection-v2:&lt;id&gt;:org:&lt;orgId&gt;</code></td>
+              </tr>
+              <tr>
+                <td><code>encrypted_private_key</code> (v2)</td>
+                <td>AES-256-GCM under <code>privateVaultKey</code></td>
+                <td><code>v2:&lt;iv&gt;:&lt;b64(ct||tag)&gt;</code></td>
+                <td><code>sera-v2-user-rsa-private-key</code></td>
+              </tr>
+              <tr>
+                <td><code>vaultKey</code> / <code>privateVaultKey</code> wrap</td>
+                <td>AES-256-GCM under <code>masterKey</code></td>
+                <td><code>&lt;b64(ct||tag)&gt;</code> + IV</td>
+                <td>None (direct key wrap; v2 AAD planned, e.g., <code>sera-v2-vault-key-wrap:&lt;userId&gt;</code>)</td>
+              </tr>
+              <tr>
+                <td><code>encrypted_org_key</code></td>
+                <td>RSA-2048-OAEP-SHA256</td>
+                <td>Base64 ciphertext</td>
+                <td>N/A</td>
+              </tr>
+              <tr>
+                <td>iOS AutoFill cache</td>
+                <td>AES-256-GCM under <code>vaultKey</code></td>
+                <td><code>v2.&lt;b64(ct||tag)&gt;</code></td>
+                <td><code>sera-autofill-v2:&lt;itemId&gt;:&lt;userId&gt;</code></td>
+              </tr>
+              <tr>
+                <td>Clipboard auto-clear</td>
+                <td>Local OS / Web API</td>
+                <td>30-second timer</td>
+                <td>iOS uses <code>.localOnly</code> and <code>.expirationDate</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          <strong>Note on legacy v1 envelopes:</strong> Older v1 vault items and v1 RSA private-key
+          wraps lack the <code>v2.</code> prefix and omit AAD for backward-compatible decryption.
+          All newly written items and collections use v2 AAD-bound envelopes to stop ciphertext
+          transplantation across item IDs, owners, or Spaces.
+        </p>
+        <p>
+          <strong>Clipboard &amp; Local Exports:</strong> Copying a password, code, or Drop link
+          triggers a <strong>30-second auto-clear</strong> across Desktop, browser extensions, and
+          iOS (where <code>UIPasteboard</code> marks items <code>.localOnly</code> to block
+          Universal Clipboard handoff). Offline exports include encrypted JSON backups
+          (<code>sera-encrypted-backup-v1</code>, stripping auth hashes/verifiers), formula-safe
+          unencrypted CSV logins, and self-contained printable HTML Emergency Kits, zero-password
+          Estate Binders, and Sealed Legacy Access Cards.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. What Our Sync Server Can and Cannot See -->
+    <section class="section-band band-deep" id="server-visibility" aria-labelledby="vis-heading">
+      <div class="container wp-prose">
+        <p class="eyebrow">Section 4</p>
+        <h2 class="section-heading" id="vis-heading">What Our Sync Server Can and Cannot See</h2>
+        <p>
+          All <strong>22 tables</strong> in our Supabase PostgreSQL schema enforce
+          <strong>Row-Level Security (RLS)</strong>. Read-only <code>viewer</code> roles in SMB
+          Spaces are enforced directly inside PostgreSQL policies via
+          <code>is_org_editor(...)</code>. Here is the honest breakdown of what lives inside
+          ciphertext versus plaintext metadata:
+        </p>
+
+        <div class="wp-grid-2">
+          <div class="wp-card wp-card-good">
+            <h3>Server CANNOT See (Encrypted)</h3>
+            <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem;">
+              <li>Master Password, Backup Card, or Recovery Key</li>
+              <li>Account titles, usernames, passwords, or website URLs</li>
+              <li>6-digit TOTP seeds &amp; synced passkey private keys</li>
+              <li>Credit card numbers, CVVs, PINs, or ID numbers</li>
+              <li>Secure notes &amp; Family Instructions note bodies</li>
+              <li>Sub-collection names (<code>collections.name_ciphertext</code>)</li>
+              <li>Sera Drop contents &amp; fragment unlock keys (<code>#k=...</code>)</li>
+            </ul>
+          </div>
+
+          <div class="wp-card wp-card-warn">
+            <h3>Server CAN See (Metadata)</h3>
+            <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem;">
+              <li>Account email, UUID, KDF salt/parameters, RSA public key</li>
+              <li>Top-level Space names (<code>orgs.name</code>) &amp; membership roles</li>
+              <li>Item counts, <code>item_type</code>, favorites, <code>exclude_from_legacy</code> flag</li>
+              <li>Timestamps, ciphertext sizes, Travel Mode flag</li>
+              <li>Emergency contact pairs, wait period (7/14/30d), alert statuses</li>
+              <li>Billing status, Stripe IDs, MSP client name, pending invites</li>
+              <li>Rate-limit buckets (IP / email, purged after 24h)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="wp-callout wp-callout-amber">
+          <strong>Known metadata exposure under active review:</strong> When an SMB Admin completes
+          an offboarding rotation check, <code>org_audit_events.target_label</code> currently logs
+          the plaintext item title alongside the offboarded member label. We document this plainly
+          here and intend to keep sensitive item titles out of plaintext audit rows.
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. QR Handshake & Sera Drops -->
+    <section class="section-band band-alt" id="qr-and-drops" aria-labelledby="qr-heading">
+      <div class="container wp-prose">
+        <p class="eyebrow">Section 5</p>
+        <h2 class="section-heading" id="qr-heading">QR Phone Sign-In Handshake &amp; Sera Drops</h2>
+
+        <h3 style="color: var(--text-primary, #f8fafc); margin-top: 20px;">Bidirectional QR Sign-In (X25519 · 90s TTL)</h3>
+        <p>
+          Two flows share the ephemeral <code>device_pairing_sessions</code> relay—signing into a
+          new Desktop/extension via an unlocked iPhone (requiring Face ID / Touch ID / device
+          passcode), or pairing a locked iPhone via an unlocked Desktop:
+        </p>
+        <ul>
+          <li>
+            <strong>Ephemeral X25519 (Curve25519) ECDH:</strong> The requesting device generates a
+            fresh non-extractable X25519 keypair in volatile RAM; the approving device generates a
+            second fresh X25519 keypair per encryption.
+          </li>
+          <li>
+            <strong>HKDF-SHA256 + AES-256-GCM:</strong> Derives a 256-bit key with
+            <code>salt = sessionId</code> and
+            <code>info = "sera-v1-qr-signin:&lt;requesterPub&gt;:&lt;senderPub&gt;"</code>, then
+            encrypts with a 12-byte random nonce and AAD binding both <code>sessionId</code> and
+            the match code.
+          </li>
+          <li>
+            <strong>4-Digit Match Code (<code>XX-YY</code>):</strong> Derived from
+            <code>SHA-256("sera-v1-pairing-match-code:&lt;sessionId&gt;:&lt;requesterPub&gt;")</code>
+            (1 in 10,000 blind swap chance) so you verify visually on both screens before approval.
+          </li>
+          <li>
+            <strong>Strict 90-Second Expiry &amp; Single-Use Wipe:</strong> Hard database constraint
+            caps expiry at 95 seconds (90s default). Flow 2 invite tokens are 256-bit random values
+            stored only as SHA-256 digests and wiped on claim. Calling
+            <code>consume_device_pairing_session</code> wipes <code>encrypted_payload</code> and
+            <code>payload_iv</code> immediately.
+          </li>
+        </ul>
+
+        <h3 style="color: var(--text-primary, #f8fafc); margin-top: 26px;">Sera Drops (URL-Fragment Encryption)</h3>
+        <p>
+          Temporary share links use the format
+          <code>https://sera.legacycomputingservices.com/drop?id=&lt;dropId&gt;#k=&lt;base64urlKey&gt;</code>:
+        </p>
+        <ul>
+          <li>
+            <strong>256-bit Random Key Strictly in Fragment:</strong> Per RFC 3986, browsers never
+            transmit the <code>#k=...</code> fragment to our server in HTTP requests. Encrypted
+            payloads use AES-256-GCM with a 12-byte random IV (no AAD; v1 format).
+          </li>
+          <li>
+            <strong>Immediate History Scrubbing:</strong> On open, the web viewer reads
+            <code>#k=...</code> into volatile memory and immediately removes it from the address
+            bar and browser history via <code>window.history.replaceState(...)</code>, then clears
+            it after client-side decryption.
+          </li>
+          <li>
+            <strong>Burn-on-Read &amp; Optional Passcode:</strong> Maximum TTL is capped at 7 days
+            (+5m grace) by database constraint. <code>peek_sera_drop_meta</code> checks expiry and
+            passcode requirement without burning a view; <code>consume_sera_drop</code> atomically
+            increments <code>view_count</code> and deletes the row once <code>max_views</code> is
+            reached. Desktop Drops optionally layer a passcode via Argon2id (<code>32 MiB</code>
+            key derivation + separate <code>16 MiB</code> server verifier). Items marked
+            <em>Exclude from Legacy</em> or <code>legacy_note</code> cannot be dropped.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Threat Model -->
+    <section class="section-band band-deep" id="threat-model" aria-labelledby="threat-heading">
+      <div class="container wp-prose">
+        <p class="eyebrow">Section 6</p>
+        <h2 class="section-heading" id="threat-heading">Threat Model &amp; Real-World Scenarios</h2>
+        <div class="wp-table-wrap">
+          <table class="wp-table">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>What Is Protected</th>
+                <th>Honest Limits / What Is Exposed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sync server or database is seized / breached</strong></td>
+                <td>
+                  All passwords, cards, notes, TOTP seeds, passkeys, and sub-collection names
+                  remain AES-256-GCM ciphertext. Attackers cannot decrypt without your Master
+                  Password (and 128-bit Backup Card if enabled).
+                </td>
+                <td>
+                  Metadata is visible: emails, Space names (<code>orgs.name</code>), membership
+                  roles, item counts/types, timestamps, and any plaintext titles written to SMB
+                  offboarding audit logs.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Laptop is stolen while locked</strong></td>
+                <td>
+                  Vault keys live in volatile memory when unlocked and are wiped on lock/exit.
+                  Auto-lock clears idle sessions; biometric bundles are protected by OS Keychain /
+                  DPAPI.
+                </td>
+                <td>
+                  If a device is compromised while unlocked or malware has active OS-user privileges
+                  at unlock time, no client-side app can fully defend against host compromise.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Subscription expires or LCS stops operating</strong></td>
+                <td>
+                  Your vault is offline-first: existing cached logins stay readable, copyable, and
+                  exportable (encrypted JSON or CSV) plus printable Emergency Kits. Optional
+                  self-hosting lets you run your own sync server.
+                </td>
+                <td>
+                  Creating or editing new synced items requires an active plan (or a self-hosted
+                  server). Password recovery cannot bypass a forgotten password without your
+                  Recovery Key or Family Transfer Code.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Malicious webpage tries to steal autofill</strong></td>
+                <td>
+                  Browser extensions render autofill inside a closed Shadow DOM isolated from page
+                  scripts, require user click on verified HTTPS origins, and keep unlocked keys in
+                  memory only.
+                </td>
+                <td>
+                  If you manually copy and paste into a lookalike phishing domain, client-side
+                  isolation cannot override user input.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Verification Status -->
+    <section class="section-band band-alt" id="verification" aria-labelledby="verify-heading">
+      <div class="container wp-prose">
+        <p class="eyebrow">Section 7</p>
+        <h2 class="section-heading" id="verify-heading">Current Verification Status</h2>
+        <div class="wp-callout wp-callout-amber">
+          <strong>Active Development / Preview:</strong> SERA is currently in Active Development /
+          Preview. We publish this whitepaper from our internal source-audited inventory so you can
+          evaluate our exact design today—without overstating certifications we have not yet
+          completed.
+        </div>
+        <ul>
+          <li>
+            <strong>macOS, iOS, Chrome &amp; Firefox:</strong> Apple Silicon macOS installers and
+            the bundled Safari extension are signed and notarized by Apple; iOS is live on the
+            Apple App Store; browser extensions are live on Chrome Web Store and Firefox Add-ons
+            (AMO).
+          </li>
+          <li>
+            <strong>Windows Publisher Signing (In Progress):</strong> Microsoft Azure Artifact
+            Signing identity verification is currently in progress so Windows installers remove
+            SmartScreen warnings automatically.
+          </li>
+          <li>
+            <strong>Independent Third-Party Security Audit (Planned):</strong> An independent
+            external security audit and penetration test of SERA's cryptography, sync server RLS,
+            extensions, and mobile apps is planned <strong>prior to removing the Preview
+            badge</strong>.
+          </li>
+          <li>
+            <strong>Internal Automated Checks:</strong> Continuous automated tests verify Argon2id
+            + HKDF-SHA256 derivation, AES-256-GCM v2 AAD enforcement, WebAuthn passkeys, TOTP,
+            extension Shadow DOM/origin checks, and cross-platform crypto parity.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. Contact / Vulnerability Disclosure -->
+    <section class="section-band band-navy" id="disclosure" aria-labelledby="disc-heading">
+      <div class="container wp-prose">
+        <p class="eyebrow">Section 8</p>
+        <h2 class="section-heading" id="disc-heading">Contact &amp; Vulnerability Disclosure</h2>
+        <div class="wp-disclosure-box">
+          <p style="margin: 0 0 10px; color: var(--text-primary, #f8fafc); font-weight: 600;">
+            Found a security issue, cryptographic concern, or inaccuracy on this page?
+          </p>
+          <p style="margin: 0 0 10px; font-size: 0.92rem;">
+            Please report vulnerabilities privately before public disclosure so we can verify,
+            patch, and credit your research responsibly. Never send real passwords, Backup Cards,
+            or private vault data.
+          </p>
+          <a
+            href="mailto:scott@legacycomputingservices.com?subject=SERA%20Security%20Disclosure"
+            class="wp-disclosure-email"
+          >
+            scott@legacycomputingservices.com
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (matches /sera/index.html) -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="../#hero" aria-label="Back to SERA home">
+            <img
+              src="../assets/sera-logo.png"
+              alt="SERA Shield Emblem"
+              width="36"
+              height="36"
+              class="brand-logo"
+            />
+            <span class="brand-wordmark">
+              <span class="brand-name">SERA</span>
+              <span class="brand-sub">Latin: bar, bolt, lock</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            Private password manager for individuals and families, designed by
+            Legacy Computing Services LLC in Bel Air, Maryland — protecting everyday logins,
+            shared family accounts, and digital legacies.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Sections</h3>
+          <ul class="footer-links">
+            <li><a href="../#features">Features</a></li>
+            <li><a href="../#legacy">Sera Legacy</a></li>
+            <li><a href="../#pricing">Pricing</a></li>
+            <li><a href="../#security">Privacy</a></li>
+            <li><a href="../#platforms">Platforms</a></li>
+            <li><a href="../#downloads">Downloads</a></li>
+            <li><a href="../#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Publisher</h3>
+          <ul class="footer-links">
+            <li><a href="../../">Legacy Computing Home</a></li>
+            <li><a href="../../account/">My Account &amp; Licenses</a></li>
+            <li>
+              <a
+                href="https://legacycomputingservices.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Legacy Computing Services LLC
+              </a>
+            </li>
+            <li><a href="/sera/security/">Security Whitepaper</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li>
+              <a href="mailto:scott@legacycomputingservices.com">scott@legacycomputingservices.com</a>
+            </li>
+            <li>Bel Air, Maryland</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Legacy Computing Services LLC. All rights reserved.</span>
+        <span class="footer-staging-badge">In Active Development · Preview</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var btn = document.getElementById("mobile-menu-btn");
+      var drawer = document.getElementById("mobile-drawer");
+      if (!btn || !drawer) return;
+      function setOpen(open) {
+        drawer.classList.toggle("is-open", open);
+        drawer.setAttribute("aria-hidden", String(!open));
+        btn.setAttribute("aria-expanded", String(open));
+        btn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      }
+      btn.addEventListener("click", function () {
+        setOpen(!drawer.classList.contains("is-open"));
+      });
+      drawer.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () { setOpen(false); });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+          setOpen(false);
+          btn.focus();
+        }
+      });
+    })();
+  </script>
+  <script src="../../assets/js/seasonal-sky.js?v=3" defer></script>
+  <script src="../../assets/js/site-notice.js?v=2" defer></script>
+</body>
+</html>

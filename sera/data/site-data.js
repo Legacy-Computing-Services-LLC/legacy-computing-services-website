@@ -416,5 +416,11 @@ window.SERA_SITE_DATA = {
       answer:
         "Yes! Windows & notarized Mac desktop apps (with bundled Safari extension), the iPhone & iPad app on the Apple App Store, the Chrome Web Store extension, and the Firefox Add-ons extension are all live today with a 14-day free trial. Edge + Windows publisher signing are waiting on Microsoft verification.",
     },
+    {
+      id: "faq-continuity",
+      question: "What happens to my vault if Legacy Computing Services ever stops running SERA?",
+      answer:
+        "Your vault runs offline-first directly on your devices. Even if a subscription lapses or our servers ever go offline, your existing passwords remain readable, copyable, and exportable in standard formats (CSV and encrypted JSON) alongside your printable Emergency Binder / Backup Card—and you can optionally self-host your own sync server under your own roof.",
+    },
   ],
 };

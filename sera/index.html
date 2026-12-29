@@ -484,10 +484,15 @@
           <p class="eyebrow">Built for Real Privacy</p>
           <h2 class="section-heading" id="security-heading">Private by design. Not even we can see your passwords.</h2>
           <p class="section-lead">
-            We could bore you with buzzwords about encryption standards—but the short version is
-            simple. Everything locks on your device automatically, and we use SERA ourselves every
-            day because we built it to trust it.
+            Everything locks right on your device using industry-standard Argon2id and AES-256-GCM
+            encryption—so neither your password nor your Backup Card ever leaves your hands. Want
+            to verify how it works under the hood?
           </p>
+          <div style="margin-top: 18px;">
+            <a href="/sera/security/" class="btn btn-secondary" id="read-whitepaper-btn">
+              Read the Security Whitepaper →
+            </a>
+          </div>
         </div>
 
         <div class="security-layout reveal">
@@ -578,6 +583,12 @@
         </div>
 
         <div class="roadmap-grid reveal" id="roadmap-grid"></div>
+
+        <p class="pricing-footnote reveal" style="margin-top: 20px;">
+          Windows publisher signing (Azure Artifact Signing) is currently in progress, and an
+          independent third-party security audit is planned before exiting Preview.
+          <a href="/sera/security/">View current verification status &amp; security whitepaper →</a>
+        </p>
 
         <!-- Early Access Interest Form -->
         <div class="staging-box surface reveal" id="staging-updates">
@@ -731,6 +742,7 @@
                 Legacy Computing Services LLC
               </a>
             </li>
+            <li><a href="/sera/security/">Security Whitepaper</a></li>
             <li><a href="../privacy.html">Privacy Policy</a></li>
             <li>
               <a href="mailto:scott@legacycomputingservices.com">scott@legacycomputingservices.com</a>
@@ -751,7 +763,7 @@
   </footer>
 
   <script src="../assets/inquiry-handoff.js"></script>
-  <script src="data/site-data.js?v=9"></script>
+  <script src="data/site-data.js?v=10"></script>
   <script src="script.js?v=10"></script>
   <script src="../assets/js/seasonal-sky.js?v=3" defer></script>
   <script src="../assets/js/site-notice.js?v=2" defer></script>

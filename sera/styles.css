@@ -1352,6 +1352,69 @@ button {
   color: var(--text-muted);
 }
 
+/* Personal Note Callout (beneath Sera Legacy spotlight) */
+.personal-note {
+  margin-top: 56px;
+  padding: 40px 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  grid-template-areas:
+    "head body"
+    "sign body";
+  grid-template-rows: auto 1fr;
+  gap: 20px 52px;
+  align-items: start;
+  border-radius: var(--radius-lg, 18px);
+  border-left: 3px solid rgba(34, 211, 238, 0.52);
+  background: linear-gradient(
+    180deg,
+    rgba(19, 29, 54, 0.72) 0%,
+    rgba(11, 19, 43, 0.62) 100%
+  );
+}
+
+.personal-note-head {
+  grid-area: head;
+}
+
+.personal-note-heading {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.personal-note-body {
+  grid-area: body;
+  max-width: 68ch;
+}
+
+.personal-note-body p {
+  margin: 0 0 15px;
+  font-size: 0.97rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+.personal-note-body p:last-child {
+  margin-bottom: 0;
+}
+
+.personal-note-signoff {
+  grid-area: sign;
+  align-self: end;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-subtle);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
+}
+
 /* ==========================================================================
    Privacy Overview Section
    ========================================================================== */
@@ -1491,11 +1554,15 @@ button {
 
 .platform-row {
   display: grid;
-  grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.45fr) auto;
-  gap: 28px;
+  grid-template-columns: 296px minmax(0, 1fr) 156px;
+  gap: 36px;
   align-items: center;
-  padding: 26px 8px;
+  padding: 24px 8px;
   border-bottom: 1px solid var(--line-subtle);
+}
+
+.platform-row .status-tag {
+  justify-self: end;
 }
 
 .platform-name {
@@ -1512,10 +1579,14 @@ button {
 }
 
 .platform-summary {
-  margin: 0 0 6px;
+  margin: 0;
   font-size: 0.93rem;
   line-height: 1.6;
   color: var(--text-secondary);
+}
+
+.platform-summary:not(:last-child) {
+  margin-bottom: 6px;
 }
 
 .platform-highlight {
@@ -1911,6 +1982,9 @@ button {
     gap: 12px;
     align-items: start;
   }
+  .platform-row .status-tag {
+    justify-self: start;
+  }
   .nav-links {
     gap: 18px;
   }
@@ -1946,11 +2020,29 @@ button {
     flex-direction: column;
     gap: 16px;
   }
+  .personal-note {
+    margin-top: 40px;
+    padding: 28px 24px;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "head"
+      "body"
+      "sign";
+    grid-template-rows: auto auto auto;
+    gap: 20px;
+  }
 }
 
 @media (max-width: 560px) {
   .container {
     padding: 0 18px;
+  }
+  .personal-note {
+    padding: 24px 20px;
+  }
+  .personal-note-body p {
+    font-size: 0.94rem;
+    line-height: 1.68;
   }
   .hero-section {
     padding: 46px 0 64px;

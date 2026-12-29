@@ -44,7 +44,7 @@ const TABLES = {
   Inquiries: {
     table: 'inquiries',
     orderBy: 'received DESC, id DESC',
-    columns: ['id', 'received', 'name', 'email', 'phone', 'service', 'budget', 'details', 'status', 'source', 'notes']
+    columns: ['id', 'received', 'name', 'email', 'phone', 'service', 'budget', 'details', 'status', 'source', 'notes', 'triageStatus', 'triageReason']
   },
   Quotes: {
     table: 'quotes',
@@ -361,6 +361,82 @@ async function handlePublicAcademy(request, env) {
   return jsonResponse(request, { ok: true, id: record.id });
 }
 
+function quickDeterministicTriage(record) {
+  const combined = `${record.name || ''} ${record.email || ''} ${record.service || ''} ${record.budget || ''} ${record.details || ''}`.toLowerCase();
+  const redPatterns = [
+    { re: /\b(hack|crack|pirat|keygen|warez|bypass\s+(password|2fa|mfa|icloud|frp|activation\s+lock)|steal\s+password|phishing|keylogger|spyware|rat\s+tool|ddos|brute\s*force)\b/i, reason: 'Mentions hacking, piracy, bypassing locks, or malicious software.' },
+    { re: /\b(gift\s*card|itunes\s*card|steam\s*card|overpay(ment)?|wire\s+transfer\s+back|western\s*union|cashier'?s?\s+check|money\s*gram|crypto\s+recovery)\b/i, reason: 'Matches common payment scam language.' },
+    { re: /\b(guest\s*post|backlink|domain\s+authority|guaranteed\s+#?1\s+on\s+google|seo\s+audit\s+proposal|casino|viagra|adult\s+site|escort)\b/i, reason: 'Looks like automated spam or prohibited solicitation.' },
+    { re: /\b(founder-to-founder|not\s+a\s+sales|potential\s+technical\s+partner|long-term.*partnerships?|completely\s+free,?\s*no\s+strings|book\s+me\s+and\s+we\s+talk|white[- ]?label\s+(agency|dev|team)|outsourc(e|ing)\s+(partner|team|engineering))\b/i, reason: 'Looks like an unsolicited cold B2B/vendor outreach pitch.' },
+    { re: /\b(clone\s+of\s+(uber|airbnb|facebook|instagram|tiktok|netflix|amazon|stripe)|build\s+me\s+(the\s+next|an?)\s+(uber|facebook|instagram|airbnb))\b/i, reason: 'Sounds like an unrealistic big-app clone request.' }
+  ];
+  for (const rule of redPatterns) {
+    if (rule.re.test(combined)) {
+      return { triageStatus: 'red_flag', triageReason: rule.reason };
+    }
+  }
+  return null;
+}
+
+async function screenInquiryTriage(env, record) {
+  const quick = quickDeterministicTriage(record);
+  if (quick) return quick;
+
+  const apiKey = clip(env && env.GEMINI_API_KEY, 256);
+  if (!apiKey) {
+    return { triageStatus: 'clarify', triageReason: 'Auto-screening unavailable — give this a quick manual read.' };
+  }
+
+  const prompt = [
+    'You triage incoming service inquiries for Legacy Computing Services LLC (Bel Air, MD).',
+    'Valid services: websites, custom web/desktop apps, smart home / Nest cameras, PC builds & upgrades, tech support / small-business IT, and AI-built app security & sanity checks.',
+    'Classify into EXACTLY one verdict:',
+    '- "pass": normal, realistic request we can handle.',
+    '- "clarify": seems legit, just missing details to quote cleanly.',
+    '- "red_flag": illegal, pirated, sketchy, scammy, weird/unsafe, spam/SEO solicitation, unsolicited cold B2B/vendor outreach or partnership pitches, phishing/bypassing locks or accounts, or unrealistic "$200 clone of X" asks.',
+    'Return ONLY valid JSON: {"verdict":"pass|clarify|red_flag","reason":"one short plain-English sentence under 120 chars"}',
+    '',
+    `Service: ${record.service || '(not specified)'}`,
+    `Budget: ${record.budget || '(not specified)'}`,
+    `Details: ${clip(record.details, 1000)}`
+  ].join('\n');
+
+  const models = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
+  for (const model of models) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json', temperature: 0.1 }
+          })
+        }
+      );
+      if (!res.ok) continue;
+      const json = await res.json().catch(() => ({}));
+      const raw = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const parsed = (() => { try { return JSON.parse(raw); } catch { return null; } })();
+      if (parsed && ['pass', 'clarify', 'red_flag'].includes(parsed.verdict)) {
+        return {
+          triageStatus: parsed.verdict,
+          triageReason: clip(parsed.reason || '', 200)
+        };
+      }
+    } catch (_) {
+      // Fail safe below
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return { triageStatus: 'clarify', triageReason: 'Auto-screening timed out — give this a quick manual read.' };
+}
+
 async function handlePublicInquiry(request, env) {
   const data = await parsePublicPayload(request);
   if (clip(data.website, INQUIRY_LIMITS.website)) {
@@ -388,8 +464,19 @@ async function handlePublicInquiry(request, env) {
     details,
     status: 'New',
     source: clip(data.source, INQUIRY_LIMITS.source) || 'Website form',
-    notes: ''
+    notes: '',
+    triageStatus: '',
+    triageReason: ''
   };
+
+  try {
+    const triage = await screenInquiryTriage(env, record);
+    record.triageStatus = triage.triageStatus;
+    record.triageReason = triage.triageReason;
+  } catch (_) {
+    record.triageStatus = 'clarify';
+    record.triageReason = 'Auto-screening unavailable — give this a quick manual read.';
+  }
 
   const { stmt } = buildUpsertStatement(env.DB, TABLES.Inquiries, record);
   await stmt.run();

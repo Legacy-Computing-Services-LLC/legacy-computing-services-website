@@ -412,33 +412,23 @@
     };
   }
 
-  // ---------- Branding Setup ----------
+  // ---------- Unified Branding Setup ----------
   function applyBrandChrome() {
-    document.title = `${brand.portalTitle} — ${brand.name}`;
+    document.title = 'My Legacy Account — Legacy Family of Brands';
     const set = (id, fn) => {
       const node = document.getElementById(id);
       if (node) fn(node);
     };
     set('brandHomeLink', (n) => (n.href = brand.homeUrl));
-    set('brandLogo', (n) => (n.src = brand.logoSrc));
-    set('authLogo', (n) => (n.src = brand.logoSrc));
-    set('brandTitle', (n) => (n.textContent = brand.portalTitle));
-    set('brandSubtitleShort', (n) => (n.textContent = brand.name));
-    set('authHeading', (n) => (n.textContent = brand.portalTitle));
-    set('authDesc', (n) => (n.textContent = brand.subtitle));
+    set('brandLogo', (n) => (n.src = '../assets/legacy-computing-shield.png'));
+    set('authLogo', (n) => (n.src = '../assets/legacy-computing-shield.png'));
+    set('brandTitle', (n) => (n.textContent = 'My Legacy Account'));
+    set('brandSubtitleShort', (n) => (n.textContent = 'LCS · Bowling Academy · Creations'));
+    set('authHeading', (n) => (n.textContent = 'My Legacy Account'));
+    set('authDesc', (n) => (n.textContent = 'Your software licenses, receipts, lessons, orders, and full history across Legacy brands.'));
     set('primaryBrandCta', (n) => {
       n.href = brand.ctaUrl;
       n.textContent = brand.ctaLabel;
-    });
-    set('switchLcs', (n) => {
-      if (activeBrandKey === 'lcs') {
-        n.className = 'px-2.5 py-1 rounded-lg font-semibold bg-cyber-cyan text-[#06121E]';
-      }
-    });
-    set('switchLba', (n) => {
-      if (activeBrandKey === 'lba') {
-        n.className = 'px-2.5 py-1 rounded-lg font-semibold bg-cyber-cyan text-[#06121E]';
-      }
     });
   }
 

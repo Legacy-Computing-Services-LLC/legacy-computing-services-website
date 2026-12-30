@@ -1312,138 +1312,230 @@
       }
     }
 
-    const cards = [
+    const groups = [
       {
-        key: "macArm64",
-        title: "macOS (Apple Silicon)",
-        subtitle: "macOS 14+ · All Apple Silicon (M-series) Macs (.dmg)",
-        buttonLabel: "Download .dmg",
-        url: isAllowedDownloadUrl(dl.macArm64) ? dl.macArm64 : "",
-        ver: pVers.macArm64 || version,
-        sha: hashes.macArm64 || "",
+        id: "desktop",
+        label: "Desktop Apps",
+        hint: "Windows 10/11 & macOS 14+ · Direct signed installers",
+        cols: 3,
+        cards: [
+          {
+            key: "winSetup",
+            title: "Windows (x64)",
+            subtitle: "Windows 10 / 11 · x64 PCs (.exe)",
+            buttonLabel: "Download .exe",
+            url: isAllowedDownloadUrl(dl.winSetup) ? dl.winSetup : "",
+            ver: pVers.winSetup || version,
+            sha: hashes.winSetup || "",
+          },
+          {
+            key: "winArm64",
+            title: "Windows (ARM64)",
+            subtitle: "Surface & Snapdragon PCs (.exe)",
+            buttonLabel: "Download ARM64 .exe",
+            url: isAllowedDownloadUrl(dl.winArm64) ? dl.winArm64 : "",
+            ver: pVers.winArm64 || version,
+            sha: hashes.winArm64 || "",
+          },
+          {
+            key: "macArm64",
+            title: "macOS (M-series)",
+            subtitle: "macOS 14+ · Apple Silicon Macs (.dmg)",
+            buttonLabel: "Download .dmg",
+            url: isAllowedDownloadUrl(dl.macArm64) ? dl.macArm64 : "",
+            ver: pVers.macArm64 || version,
+            sha: hashes.macArm64 || "",
+          },
+        ],
       },
       {
-        key: "winSetup",
-        title: "Windows 10 / 11 (x64)",
-        subtitle: "Simple single installer (.exe)",
-        buttonLabel: "Download .exe",
-        url: isAllowedDownloadUrl(dl.winSetup) ? dl.winSetup : "",
-        ver: pVers.winSetup || version,
-        sha: hashes.winSetup || "",
+        id: "mobile",
+        label: "Mobile Apps",
+        hint: "Face ID / biometrics, AutoFill, Passkeys & 2FA",
+        cols: 2,
+        cards: [
+          {
+            key: "iosAppStore",
+            title: "iPhone & iPad (iOS)",
+            subtitle: "iOS 17+ · AutoFill, Passkeys & 2FA",
+            buttonLabel: "Get on App Store",
+            url: isAllowedStoreUrl(siteDl.iosAppStore) ? siteDl.iosAppStore : "",
+            ver: "",
+            badgeOverride: "Live · App Store",
+            metaNote: "Approved and live on Apple App Store",
+            sha: "",
+          },
+          {
+            key: "android",
+            title: "Android",
+            subtitle: "Kotlin & Jetpack Compose · Credential Manager",
+            buttonLabel: "Download",
+            disabledLabel: "Planned for SERA 2.0",
+            pendingBadge: "Coming in 2.0",
+            url: "",
+            ver: "",
+            metaNote: "Includes Day-1 foldable & tablet layouts",
+            sha: "",
+          },
+        ],
       },
       {
-        key: "iosAppStore",
-        title: "iPhone & iPad (iOS)",
-        subtitle: "iOS 17+ · AutoFill, Passkeys & 2FA",
-        buttonLabel: "Get on App Store",
-        url: isAllowedStoreUrl(siteDl.iosAppStore) ? siteDl.iosAppStore : "",
-        ver: "",
-        badgeOverride: "Live · App Store",
-        metaNote: "Approved and live on Apple App Store",
-        sha: "",
-      },
-      {
-        key: "chromeWebStore",
-        title: "Chrome Extension",
-        subtitle: "Chrome, Brave & Chromium browsers",
-        buttonLabel: "Add to Chrome",
-        url: isAllowedStoreUrl(siteDl.chromeWebStore) ? siteDl.chromeWebStore : "",
-        ver: "",
-        badgeOverride: "Live · Web Store",
-        metaNote: "Auto-connects with Sera Desktop",
-        sha: "",
-      },
-      {
-        key: "firefoxAmo",
-        title: "Firefox Extension",
-        subtitle: "Firefox 142+ (Desktop)",
-        buttonLabel: "Get for Firefox",
-        url: isAllowedStoreUrl(siteDl.firefoxAmo) ? siteDl.firefoxAmo : "",
-        ver: "",
-        badgeOverride: "Live · AMO",
-        metaNote: "Auto-connects with Sera Desktop",
-        sha: "",
-      },
-      {
-        key: "winArm64",
-        title: "Windows on ARM",
-        subtitle: "Surface / Snapdragon PCs (.exe)",
-        buttonLabel: "Download ARM64 .exe",
-        url: isAllowedDownloadUrl(dl.winArm64) ? dl.winArm64 : "",
-        ver: pVers.winArm64 || version,
-        sha: hashes.winArm64 || "",
+        id: "extensions",
+        label: "Browser Extensions",
+        hint: "Auto-connects & unlocks with Sera Desktop",
+        cols: 2,
+        cards: [
+          {
+            key: "chromeWebStore",
+            title: "Chrome",
+            subtitle: "Chrome, Brave & Chromium browsers",
+            buttonLabel: "Add to Chrome",
+            url: isAllowedStoreUrl(siteDl.chromeWebStore) ? siteDl.chromeWebStore : "",
+            ver: "",
+            badgeOverride: "Live · Web Store",
+            metaNote: "One-click install from Chrome Web Store",
+            sha: "",
+          },
+          {
+            key: "firefoxAmo",
+            title: "Firefox",
+            subtitle: "Firefox 142+ (Desktop)",
+            buttonLabel: "Get for Firefox",
+            url: isAllowedStoreUrl(siteDl.firefoxAmo) ? siteDl.firefoxAmo : "",
+            ver: "",
+            badgeOverride: "Live · AMO",
+            metaNote: "One-click install from Mozilla Add-ons",
+            sha: "",
+          },
+          {
+            key: "safariMac",
+            title: "Safari (macOS)",
+            subtitle: "Bundled inside the macOS .dmg installer",
+            buttonLabel: "Get macOS .dmg",
+            buttonVariant: "btn-secondary",
+            url: isAllowedDownloadUrl(dl.macArm64) ? dl.macArm64 : "",
+            ver: "",
+            badgeOverride: "Bundled in Mac",
+            openInNewTab: false,
+            metaNote: "Signed & notarized — no separate download needed",
+            sha: "",
+          },
+          {
+            key: "edgeAddons",
+            title: "Microsoft Edge",
+            subtitle: "Chromium-based Edge on Windows & macOS",
+            buttonLabel: "Add to Edge",
+            disabledLabel: "Pending Microsoft Verification",
+            pendingBadge: "Coming Soon",
+            url: "",
+            ver: "",
+            metaNote: "Ready to publish once Microsoft vetting completes",
+            sha: "",
+          },
+        ],
       },
     ];
 
     grid.textContent = "";
-    cards.forEach((c) => {
-      const card = el("article", `download-card surface${detected === c.key && c.url ? " is-recommended" : ""}`);
-      const head = el("div", "download-card-head");
-      const titleWrap = el("div");
-      titleWrap.appendChild(el("h3", "download-card-title", c.title));
-      titleWrap.appendChild(el("p", "download-card-sub", c.subtitle));
-      head.appendChild(titleWrap);
-
-      if (c.url) {
-        const badgeText =
-          c.badgeOverride ||
-          (detected === c.key ? `v${c.ver} · Your OS` : `v${c.ver}`);
-        head.appendChild(el("span", "download-status-pill is-live", badgeText));
-      } else {
-        head.appendChild(el("span", "download-status-pill is-pending", "Coming Soon"));
+    groups.forEach((group) => {
+      const section = el("div", "download-group");
+      const groupHead = el("div", "download-group-head");
+      groupHead.appendChild(el("h3", "download-group-title", group.label));
+      if (group.hint) {
+        groupHead.appendChild(el("p", "download-group-hint", group.hint));
       }
-      card.appendChild(head);
+      section.appendChild(groupHead);
 
-      const foot = el("div", "download-card-foot");
-      if (c.url) {
-        const a = el("a", "btn btn-primary download-btn", c.buttonLabel);
-        a.href = c.url;
-        if (c.badgeOverride) a.target = "_blank";
-        a.setAttribute("rel", "noopener noreferrer");
-        foot.appendChild(a);
-      } else {
-        const btn = el("button", "btn btn-secondary download-btn", "ARM64 Build Coming Soon");
-        btn.type = "button";
-        btn.disabled = true;
-        foot.appendChild(btn);
-      }
+      const groupGrid = el(
+        "div",
+        group.cols === 2 ? "download-grid download-grid-2" : "download-grid"
+      );
 
-      if (c.sha) {
-        const shaWrap = el("div", "download-sha-box");
-        const shaEl = el("p", "download-sha mono", `SHA-256: ${String(c.sha)}`);
-        shaEl.style.wordBreak = "break-all";
-        const copyBtn = el("button", "download-sha-copy mono", "Copy");
-        copyBtn.type = "button";
-        copyBtn.setAttribute("aria-label", `Copy SHA-256 checksum for ${c.title}`);
-        copyBtn.addEventListener("click", () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            void navigator.clipboard
-              .writeText(String(c.sha))
-              .then(() => {
-                copyBtn.textContent = "Copied";
-                window.setTimeout(() => {
-                  copyBtn.textContent = "Copy";
-                }, 1600);
-              })
-              .catch(() => {
-                copyBtn.textContent = "Failed";
-                window.setTimeout(() => {
-                  copyBtn.textContent = "Copy";
-                }, 1600);
-              });
-          }
-        });
-        shaWrap.appendChild(shaEl);
-        shaWrap.appendChild(copyBtn);
-        foot.appendChild(shaWrap);
-      } else if (c.metaNote) {
-        foot.appendChild(el("p", "download-sha mono", c.metaNote));
-      } else if (!c.url) {
-        foot.appendChild(el("p", "download-sha mono", "Publishes automatically once uploaded"));
-      }
+      group.cards.forEach((c) => {
+        const card = el(
+          "article",
+          `download-card surface${detected === c.key && c.url ? " is-recommended" : ""}`
+        );
+        const head = el("div", "download-card-head");
+        const titleWrap = el("div");
+        titleWrap.appendChild(el("h4", "download-card-title", c.title));
+        titleWrap.appendChild(el("p", "download-card-sub", c.subtitle));
+        head.appendChild(titleWrap);
 
-      card.appendChild(foot);
-      grid.appendChild(card);
+        if (c.url) {
+          const badgeText =
+            c.badgeOverride ||
+            (detected === c.key ? `v${c.ver} · Your OS` : `v${c.ver}`);
+          head.appendChild(el("span", "download-status-pill is-live", badgeText));
+        } else {
+          head.appendChild(
+            el("span", "download-status-pill is-pending", c.pendingBadge || "Coming Soon")
+          );
+        }
+        card.appendChild(head);
+
+        const foot = el("div", "download-card-foot");
+        if (c.url) {
+          const variant = c.buttonVariant || "btn-primary";
+          const a = el("a", `btn ${variant} download-btn`, c.buttonLabel);
+          a.href = c.url;
+          if (c.openInNewTab !== false && c.badgeOverride) a.target = "_blank";
+          a.setAttribute("rel", "noopener noreferrer");
+          foot.appendChild(a);
+        } else {
+          const btn = el(
+            "button",
+            "btn btn-secondary download-btn",
+            c.disabledLabel || "Coming Soon"
+          );
+          btn.type = "button";
+          btn.disabled = true;
+          foot.appendChild(btn);
+        }
+
+        if (c.sha) {
+          const shaWrap = el("div", "download-sha-box");
+          const shaTop = el("div", "download-sha-top");
+          shaTop.appendChild(el("span", "download-sha-label mono", "SHA-256"));
+          const copyBtn = el("button", "download-sha-copy mono", "Copy");
+          copyBtn.type = "button";
+          copyBtn.setAttribute("aria-label", `Copy SHA-256 checksum for ${c.title}`);
+          copyBtn.addEventListener("click", () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              void navigator.clipboard
+                .writeText(String(c.sha))
+                .then(() => {
+                  copyBtn.textContent = "Copied";
+                  window.setTimeout(() => {
+                    copyBtn.textContent = "Copy";
+                  }, 1600);
+                })
+                .catch(() => {
+                  copyBtn.textContent = "Failed";
+                  window.setTimeout(() => {
+                    copyBtn.textContent = "Copy";
+                  }, 1600);
+                });
+            }
+          });
+          shaTop.appendChild(copyBtn);
+          shaWrap.appendChild(shaTop);
+          shaWrap.appendChild(el("code", "download-sha-value mono", String(c.sha)));
+          foot.appendChild(shaWrap);
+        } else if (c.metaNote) {
+          foot.appendChild(el("p", "download-sha mono", c.metaNote));
+        } else if (!c.url) {
+          foot.appendChild(
+            el("p", "download-sha mono", "Publishes automatically once uploaded")
+          );
+        }
+
+        card.appendChild(foot);
+        groupGrid.appendChild(card);
+      });
+
+      section.appendChild(groupGrid);
+      grid.appendChild(section);
     });
   }
 

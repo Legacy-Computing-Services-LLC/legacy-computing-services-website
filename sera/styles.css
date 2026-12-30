@@ -2281,10 +2281,59 @@ button {
   color: var(--text-muted);
 }
 
+.download-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  min-width: 0;
+}
+
+.download-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.download-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.download-group-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-cyan-bright);
+}
+
+.download-group-hint {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
 .download-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+}
+
+.download-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+  .download-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 900px) {
@@ -2296,8 +2345,9 @@ button {
     margin-top: 36px;
     padding: 24px 20px;
   }
-  .download-grid {
-    grid-template-columns: 1fr;
+  .download-grid,
+  .download-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2306,6 +2356,7 @@ button {
   flex-direction: column;
   justify-content: space-between;
   gap: 22px;
+  min-width: 0;
   padding: 24px;
   border: 1px solid var(--line-subtle);
   border-radius: 18px;
@@ -2322,6 +2373,11 @@ button {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+}
+
+.download-card-head > div {
+  flex: 1;
+  min-width: 0;
 }
 
 .download-card-title {
@@ -2364,6 +2420,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }
 
 .download-btn {
@@ -2385,21 +2442,37 @@ button {
 
 .download-sha-box {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 9px 11px;
   background: rgba(7, 13, 29, 0.55);
   border: 1px solid var(--line-subtle);
   border-radius: var(--radius-xs);
 }
 
-.download-sha-box .download-sha {
-  flex: 1;
+.download-sha-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.download-sha-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.download-sha-value {
+  display: block;
   min-width: 0;
-  font-size: 0.68rem;
-  line-height: 1.45;
+  font-size: 0.65rem;
+  line-height: 1.5;
   color: var(--text-secondary);
+  overflow-wrap: anywhere;
   word-break: break-all;
 }
 

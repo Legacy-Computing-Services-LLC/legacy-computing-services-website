@@ -710,6 +710,82 @@
 
     grid.textContent = "";
     PRICING_PLANS.forEach((plan) => {
+      if (plan.layout === "wide") {
+        const card = el("article", "pricing-card pricing-card-wide surface");
+        const body = el("div", "pricing-wide-grid");
+
+        const left = el("div", "pricing-wide-left");
+        const head = el("div", "pricing-card-head");
+        const titleRow = el("div", "pricing-title-row");
+        titleRow.appendChild(el("h3", "pricing-name", plan.name));
+        if (plan.badge) {
+          titleRow.appendChild(el("span", "pricing-badge", plan.badge));
+        }
+        head.appendChild(titleRow);
+        head.appendChild(el("p", "pricing-tagline", plan.tagline));
+        left.appendChild(head);
+
+        const priceRow = el("div", "pricing-price-row");
+        priceRow.appendChild(el("span", "pricing-amount", plan.price));
+        priceRow.appendChild(el("span", "pricing-period", plan.period));
+        left.appendChild(priceRow);
+        left.appendChild(
+          el("p", "pricing-sub", plan.subLabel || "Billed yearly")
+        );
+
+        if (plan.leadNote) {
+          left.appendChild(el("p", "pricing-lead-note", plan.leadNote));
+        }
+        if (plan.explanation) {
+          left.appendChild(el("p", "pricing-explanation", plan.explanation));
+        }
+
+        const cta = el("a", "btn btn-secondary pricing-cta", plan.ctaLabel);
+        cta.href = plan.ctaHref || "#staging-updates";
+        if (plan.ctaSelectInterest) {
+          cta.addEventListener("click", () => {
+            const sel = document.getElementById("interest-use");
+            if (sel) {
+              sel.value = plan.ctaSelectInterest;
+              sel.dispatchEvent(new Event("change"));
+            }
+          });
+        }
+        left.appendChild(cta);
+
+        const right = el("div", "pricing-wide-right");
+        if (plan.featuresTitle) {
+          right.appendChild(
+            el("h4", "pricing-features-heading", plan.featuresTitle)
+          );
+        }
+        const ul = el("ul", "pricing-features pricing-features-detailed");
+        (plan.featureItems || []).forEach((item) => {
+          const li = el("li");
+          li.appendChild(el("span", "pricing-check", "✓"));
+          const textWrap = el("span");
+          textWrap.appendChild(el("strong", "", `${item.title} `));
+          textWrap.appendChild(document.createTextNode(item.text));
+          li.appendChild(textWrap);
+          ul.appendChild(li);
+        });
+        right.appendChild(ul);
+
+        body.appendChild(left);
+        body.appendChild(right);
+        card.appendChild(body);
+
+        if (plan.licenseTerms) {
+          const lic = el("p", "pricing-license-note");
+          lic.appendChild(el("strong", "", "License Terms: "));
+          lic.appendChild(document.createTextNode(plan.licenseTerms));
+          card.appendChild(lic);
+        }
+
+        grid.appendChild(card);
+        return;
+      }
+
       const card = el(
         "article",
         `pricing-card surface${plan.highlighted ? " is-highlighted" : ""}`
@@ -984,6 +1060,16 @@
   }
 
   function initInterestForm() {
+    const interestSelect = document.getElementById("interest-use");
+    const selfHostNote = document.getElementById("interest-self-host-note");
+    if (interestSelect && selfHostNote) {
+      const syncSelfHostNote = () => {
+        selfHostNote.hidden = interestSelect.value !== "Self-Hosting";
+      };
+      interestSelect.addEventListener("change", syncSelfHostNote);
+      syncSelfHostNote();
+    }
+
     const form = document.getElementById("staging-interest-form");
     const nameInput = document.getElementById("interest-name");
     const emailInput = document.getElementById("interest-email");

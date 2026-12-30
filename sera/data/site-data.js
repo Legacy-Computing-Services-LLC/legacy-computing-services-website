@@ -261,6 +261,60 @@ window.SERA_SITE_DATA = {
       ctaLabel: "Ask About Team / Managed IT",
       ctaHref: "#staging-updates",
     },
+    {
+      id: "self-hosted",
+      layout: "wide",
+      name: "Self-Hosted",
+      price: "$80",
+      period: "/year",
+      subLabel: "Billed yearly · Up to 5 household seats",
+      tagline: "Flat household license · Run SERA under your own roof",
+      highlighted: false,
+      badge: "Your Own Server",
+      legacyIncluded: true,
+      legacyLabel: "Included (Full)",
+      legacyDetail: "Up to 5 seats + full Sera Legacy Mode on your own server.",
+      leadNote:
+        "For most families, our managed cloud ($20–$40/yr) is the easiest choice—everything is already wired up, updated, and maintained for you. If you prefer to run everything under your own roof, we support that too.",
+      explanation:
+        "Cloud storage is the cheap part—your $80/year license funds ongoing engineering across the Windows, Mac, iOS, Android, and browser apps, continuous security analysis, the documented 22-table Supabase schema and RLS policies, version-to-version migration scripts, and direct email support. We read feedback from both our site and the app stores, and we actively modify and improve SERA based on what real people tell us. It's a team effort to keep a product like this maintained—and coffee isn't cheap.",
+      featuresTitle: "What You Get",
+      featureItems: [
+        {
+          title: "All SERA Apps & Extensions:",
+          text: "Full access across Windows, macOS (with Safari), iPhone & iPad, Android (in 2.0), Chrome, and Firefox—kept updated as OSes evolve.",
+        },
+        {
+          title: "Complete Self-Hosting Kit:",
+          text: "The documented 22-table Supabase schema, Row-Level Security (RLS) policies, and step-by-step setup guide.",
+        },
+        {
+          title: "Tested Upgrade Migrations:",
+          text: "Version-to-version database migration scripts so updates don't break your vault.",
+        },
+        {
+          title: "Family Spaces + Sera Legacy Mode:",
+          text: "Up to 5 seats included under one flat household license—no per-user math.",
+        },
+        {
+          title: "Priority Self-Hosted Release List:",
+          text: "Low-noise direct emails for new versions, schema changes, security advisories, and upcoming roadmap notes.",
+        },
+        {
+          title: "Direct Builder Support:",
+          text: "Email help straight from LCS when setting up, configuring RLS, or upgrading your instance.",
+        },
+        {
+          title: "Ongoing Security & Feedback Loop:",
+          text: "Continuous security analysis and bug fixes shaped directly by feedback from the site and app stores.",
+        },
+      ],
+      licenseTerms:
+        "SERA's apps, schema, migration scripts, and self-hosting kit are proprietary software owned by Legacy Computing Services LLC. Your license covers personal, household use on your own server only—no redistribution, resale, commercial hosting, or republishing to any app store or marketplace.",
+      ctaLabel: "Ask About Self-Hosting",
+      ctaHref: "#staging-updates",
+      ctaSelectInterest: "Self-Hosting",
+    },
   ],
 
   PLATFORMS: [
@@ -421,6 +475,12 @@ window.SERA_SITE_DATA = {
       question: "What happens to my vault if Legacy Computing Services ever stops running SERA?",
       answer:
         "Your vault runs offline-first directly on your devices. Even if a subscription lapses or our servers ever go offline, your existing passwords remain readable, copyable, and exportable in standard formats (CSV and encrypted JSON) alongside your printable Emergency Binder / Backup Card—and you can optionally self-host your own sync server under your own roof.",
+    },
+    {
+      id: "faq-self-hosted-price",
+      question: "Why is Self-Hosted $80/year if I'm running my own server?",
+      answer:
+        "For most families, our managed cloud ($20–$40/yr) is simpler because everything is already wired up and maintained for you. If you prefer to self-host, server storage is the inexpensive part—your $80/year flat license pays for ongoing development across all desktop, mobile, and browser apps, continuous security analysis, tested database migration scripts, the documented 22-table RLS schema, priority Self-Hosted Release List emails, and direct support. We also read every piece of feedback from our site and the app stores and actively update SERA based on what users need. It's a maintained product—and coffee isn't cheap. Self-hosted files and schemas are licensed strictly for your own household use and may not be redistributed, resold, or republished to any app store.",
     },
   ],
 };

@@ -282,7 +282,7 @@ window.SERA_SITE_DATA = {
       leadNote:
         "For most families, our managed cloud ($20–$40/yr) is the easiest choice—everything is already wired up, updated, and maintained for you. If you prefer to run everything under your own roof, we support that too.",
       explanation:
-        "Cloud storage is the cheap part—your $80/year license funds ongoing engineering across the Windows, Mac, iOS, Android, and browser apps, continuous security analysis, the documented 22-table Supabase schema and RLS policies, version-to-version migration scripts, and direct email support. We read feedback from both our site and the app stores, and we actively modify and improve SERA based on what real people tell us. It's a team effort to keep a product like this maintained—and coffee isn't cheap.",
+        "Server storage is the inexpensive part. Your $80/year license funds ongoing engineering, continuous security updates, tested migrations, and direct support across every platform.",
       featuresTitle: "What You Get",
       featureItems: [
         {
@@ -315,7 +315,7 @@ window.SERA_SITE_DATA = {
         },
       ],
       licenseTerms:
-        "SERA's apps, schema, migration scripts, and self-hosting kit are proprietary software owned by Legacy Computing Services LLC. Your license covers personal, household use on your own server only—no redistribution, resale, commercial hosting, or republishing to any app store or marketplace. The 5-seat limit defines your non-commercial household license—not your server capacity. Have more than 5 people in your household? Email us—we can add extra seats to your household license without pushing you onto a business plan.",
+        "Proprietary software owned by Legacy Computing Services LLC, licensed strictly for personal, non-commercial household use (up to 5 seats). No redistribution, resale, commercial hosting, or app store republishing. Have more than 5 people at home? Email us and we'll add extra household seats—no business plan required.",
       ctaLabel: "Buy Self-Hosted ($80/yr)",
       ctaHref: "#staging-updates",
       ctaCheckoutEndpoint: "https://sera-self-hosted-api.legacycomputing.workers.dev/checkout",
@@ -488,7 +488,7 @@ window.SERA_SITE_DATA = {
       id: "faq-self-hosted-price",
       question: "Why is Self-Hosted $80/year if I'm running my own server?",
       answer:
-        "For most families, our managed cloud ($20–$40/yr) is simpler because everything is already wired up and maintained for you. If you prefer to self-host, server storage is the inexpensive part—your $80/year flat license pays for ongoing development across all desktop, mobile, and browser apps, continuous security analysis, tested database migration scripts, the documented 22-table RLS schema, priority Self-Hosted Release List emails, and direct support. We also read every piece of feedback from our site and the app stores and actively update SERA based on what users need. It's a maintained product—and coffee isn't cheap. Self-hosted files and schemas are licensed strictly for your own household use and may not be redistributed, resold, or republished to any app store. The 5-seat cap isn't about limiting your hardware—it defines a non-commercial household license so personal self-hosting stays distinct from business deployments or resale. If your household has more than 5 people, just email us and we'll add extra non-commercial seats without moving you to an SMB plan.",
+        "For most families, our managed cloud ($20–$40/yr) is simpler because everything is already wired up and maintained for you. If you prefer to self-host, server storage is the inexpensive part—your $80/year flat license pays for ongoing development across all desktop, mobile, and browser apps, continuous security analysis, tested database migration scripts, the documented 22-table RLS schema, priority Self-Hosted Release List emails, and direct support. We also read feedback from our site and the app stores and actively update SERA based on what users need. It's a maintained product—and coffee isn't cheap. The 5-seat cap defines a non-commercial household license rather than your server capacity, keeping personal self-hosting separate from business deployments or resale. Have more than 5 people at home? Just email us and we'll add extra household seats without moving you to an SMB plan.",
     },
   ],
 };

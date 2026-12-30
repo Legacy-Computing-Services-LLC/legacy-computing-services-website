@@ -1416,6 +1416,113 @@ button {
 }
 
 /* ==========================================================================
+   Why Switch? Comparison Band
+   ========================================================================== */
+.compare-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-lg, 18px);
+}
+
+.compare-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--line-subtle);
+  vertical-align: top;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.compare-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  background: rgba(11, 19, 43, 0.72);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.compare-table tbody th {
+  font-weight: 600;
+  color: var(--text-primary);
+  width: 34%;
+}
+
+.compare-table tbody tr:last-child th,
+.compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-col-sera {
+  background: rgba(6, 182, 212, 0.07);
+  border-left: 1px solid rgba(34, 211, 238, 0.22);
+  border-right: 1px solid rgba(34, 211, 238, 0.22);
+}
+
+.compare-table thead .compare-col-sera {
+  background: rgba(6, 182, 212, 0.16);
+  color: var(--accent-cyan-bright);
+}
+
+.compare-good {
+  color: #6ee7b7;
+  font-weight: 600;
+}
+
+.compare-takeaway {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: 26px;
+  padding: 22px 26px;
+  border-radius: var(--radius-md, 14px);
+  border: 1px solid var(--line-subtle);
+  background: rgba(19, 29, 54, 0.55);
+}
+
+.compare-takeaway-copy {
+  margin: 0;
+  flex: 1 1 420px;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.compare-takeaway-copy strong {
+  color: var(--text-primary);
+}
+
+.compare-takeaway-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .compare-takeaway {
+    padding: 18px;
+  }
+  .compare-takeaway-actions,
+  .compare-takeaway-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
    Privacy Overview Section
    ========================================================================== */
 .security-top {

@@ -406,6 +406,8 @@ async function queryCustomerSummary(db, email) {
     licenseCols,
     speculumCols,
     invoiceCols,
+    creationsOrdersCols,
+    creationsReqCols,
     customersRes,
     studentsRes,
     academyReqRes,
@@ -415,12 +417,14 @@ async function queryCustomerSummary(db, email) {
     getTableColumns(db, 'product_licenses'),
     getTableColumns(db, 'speculum_licenses'),
     getTableColumns(db, 'invoices'),
+    getTableColumns(db, 'creations_orders'),
+    getTableColumns(db, 'creations_requests'),
     db.prepare(
       'SELECT id, name, email, phone, company, town, created FROM customers WHERE lower(email) = ?'
     ).bind(email).all(),
     db.prepare(
-      'SELECT id, name, email, phone, ageGroup, guardian, program, coach, status, created, updated FROM academy_students WHERE lower(email) = ?'
-    ).bind(email).all(),
+      'SELECT id, name, email, phone, ageGroup, guardian, guardianEmail, program, coach, status, packName, packTotal, packUsed, created, updated FROM academy_students WHERE lower(email) = ? OR lower(guardianEmail) = ?'
+    ).bind(email, email).all(),
     db.prepare(
       'SELECT id, received, form, name, email, ageGroup, program, preferredTimes, goals, message, source, status, sessionId FROM academy_requests WHERE lower(email) = ? ORDER BY received DESC'
     ).bind(email).all(),
@@ -431,6 +435,28 @@ async function queryCustomerSummary(db, email) {
       'SELECT id, prospectName, business, email, title, status, created, sent, expires, total, docUrl FROM proposals WHERE lower(email) = ? ORDER BY created DESC'
     ).bind(email).all(),
   ]);
+
+  let creationsOrders = [];
+  if (creationsOrdersCols.size) {
+    const coRes = await db.prepare(
+      `SELECT id, created, item, variantName, qty, status, dueDate, fulfillment, price, shippingCharged, carrier, trackingNumber, shippedAt, source, invoiceId
+       FROM creations_orders
+       WHERE lower(email) = ?
+       ORDER BY created DESC`
+    ).bind(email).all();
+    creationsOrders = coRes.results || [];
+  }
+
+  let creationsRequests = [];
+  if (creationsReqCols.size) {
+    const crRes = await db.prepare(
+      `SELECT id, received, itemType, details, budget, neededBy, source, status, orderId
+       FROM creations_requests
+       WHERE lower(email) = ?
+       ORDER BY received DESC`
+    ).bind(email).all();
+    creationsRequests = crRes.results || [];
+  }
 
   const customers = customersRes.results || [];
   const students = studentsRes.results || [];
@@ -728,6 +754,40 @@ async function queryCustomerSummary(db, email) {
     });
   }
 
+  for (const ord of creationsOrders) {
+    const qtyNum = Number(ord.qty || 1) || 1;
+    const itemLabel = `${ord.item || 'Custom Order'}${ord.variantName ? ` (${ord.variantName})` : ''}${qtyNum > 1 ? ` × ${qtyNum}` : ''}`;
+    const totalAmt = parseMoney(ord.price) + parseMoney(ord.shippingCharged);
+    const shipSummary = ord.trackingNumber
+      ? `Shipped${ord.carrier ? ` via ${ord.carrier}` : ''} · Tracking ${ord.trackingNumber}`
+      : ord.fulfillment || 'Order placed';
+    timeline.push({
+      id: `cord-${ord.id}`,
+      brand: 'creations',
+      brandLabel: 'Legacy Creations',
+      type: 'order',
+      title: `Order: ${itemLabel}`,
+      summary: [shipSummary, ord.source ? `Source: ${ord.source}` : ''].filter(Boolean).join(' · '),
+      status: ord.status,
+      date: safeIsoDate(ord.shippedAt || ord.created),
+      amountUsd: totalAmt > 0 ? Math.round(totalAmt * 100) / 100 : null,
+    });
+  }
+
+  for (const req of creationsRequests) {
+    timeline.push({
+      id: `creq-${req.id}`,
+      brand: 'creations',
+      brandLabel: 'Legacy Creations',
+      type: 'request',
+      title: `Custom Request${req.itemType ? `: ${req.itemType}` : ''}`,
+      summary: clip(req.details, 120),
+      status: req.status,
+      date: safeIsoDate(req.received),
+      amountUsd: null,
+    });
+  }
+
   timeline.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 
   const todayStr = new Date().toISOString().slice(0, 10);
@@ -753,6 +813,8 @@ async function queryCustomerSummary(db, email) {
       (s) => s.date >= todayStr && !['cancelled', 'completed'].includes(String(s.status || '').toLowerCase())
     ).length,
     openTickets: tickets.filter((t) => !['done', 'closed'].includes(String(t.status || '').toLowerCase())).length,
+    totalOrders: creationsOrders.length,
+    totalProposals: proposals.length,
     totalInteractions: timeline.length,
   };
 
@@ -770,6 +832,10 @@ async function queryCustomerSummary(db, email) {
     proposals,
     tickets,
     inquiries,
+    creations: {
+      orders: creationsOrders,
+      requests: creationsRequests,
+    },
     academy: {
       students,
       requests: academyRequests,

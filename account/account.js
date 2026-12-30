@@ -804,16 +804,24 @@
   function renderBilling() {
     const panel = document.getElementById('panel-billing');
     clear(panel);
-    const invoices = (state.data && state.data.invoices) || [];
-    if (!invoices.length) {
+    const data = state.data || {};
+    const invoices = data.invoices || [];
+    const quotes = data.quotes || [];
+    const proposals = data.proposals || [];
+    const tickets = data.tickets || [];
+    const creationsOrders = (data.creations && data.creations.orders) || [];
+    const creationsRequests = (data.creations && data.creations.requests) || [];
+
+    if (!invoices.length && !quotes.length && !proposals.length && !tickets.length && !creationsOrders.length && !creationsRequests.length) {
       panel.appendChild(
         emptyState(
-          'No invoices or receipts yet',
-          'Receipts from Legacy Computing Services, Legacy Bowling Academy, and Legacy software purchases will show up here.'
+          'No invoices, orders, or proposals yet',
+          'Receipts, Legacy Creations orders, proposals, quotes, and support tickets across all three Legacy brands will show up here.'
         )
       );
       return;
     }
+
     for (const inv of invoices) {
       const payHref = safeExternalUrl(inv.paymentLink);
       const isPaid = String(inv.status || '').toLowerCase() === 'paid';
@@ -856,6 +864,111 @@
         ])
       );
     }
+
+    if (creationsOrders.length || creationsRequests.length) {
+      panel.appendChild(
+        el('div', { className: 'portal-card rounded-2xl p-5 space-y-3' }, [
+          el('h2', { className: 'font-display text-base font-bold text-white print-dark-text', text: `Legacy Creations Orders (${creationsOrders.length})` }),
+          creationsOrders.length
+            ? el('div', null, creationsOrders.map((ord) => {
+                const qtyNum = Number(ord.qty || 1) || 1;
+                const priceNum = Number(String(ord.price || 0).replace(/[^0-9.-]/g, '')) || 0;
+                const shipNum = Number(String(ord.shippingCharged || 0).replace(/[^0-9.-]/g, '')) || 0;
+                const total = priceNum + shipNum;
+                return el('div', { className: 'flex flex-wrap items-start justify-between gap-3 py-3 border-b border-slate-800/80 last:border-b-0' }, [
+                  el('div', { className: 'space-y-1 min-w-0' }, [
+                    el('div', { className: 'flex flex-wrap items-center gap-2' }, [
+                      brandBadge('creations', 'Legacy Creations'),
+                      statusBadge(ord.status),
+                      el('span', { className: 'text-xs text-slate-500 font-mono', text: formatDate(ord.created) }),
+                    ]),
+                    el('p', { className: 'text-sm font-semibold text-white print-dark-text', text: `${ord.item || 'Order'}${ord.variantName ? ` (${ord.variantName})` : ''}${qtyNum > 1 ? ` × ${qtyNum}` : ''}` }),
+                    el('p', {
+                      className: 'text-xs text-slate-400',
+                      text: [
+                        ord.fulfillment || '',
+                        ord.trackingNumber ? `Tracking: ${ord.carrier ? `${ord.carrier} ` : ''}${ord.trackingNumber}` : '',
+                        ord.source ? `via ${ord.source}` : '',
+                      ].filter(Boolean).join(' · '),
+                    }),
+                  ]),
+                  total > 0 ? el('span', { className: 'font-mono text-sm font-semibold text-slate-200 shrink-0 print-dark-text', text: formatMoney(total) }) : null,
+                ]);
+              }))
+            : null,
+          creationsRequests.length
+            ? el('div', { className: 'pt-2 border-t border-slate-800/80 space-y-2' }, [
+                el('p', { className: 'text-xs font-semibold uppercase tracking-wider text-slate-400', text: `Custom Requests (${creationsRequests.length})` }),
+                ...creationsRequests.map((r) =>
+                  el('div', { className: 'flex flex-wrap items-center justify-between gap-2 text-xs py-1.5' }, [
+                    el('span', { className: 'text-slate-200', text: `${r.itemType || 'Custom request'} — ${formatDate(r.received)}` }),
+                    statusBadge(r.status),
+                  ])
+                ),
+              ])
+            : null,
+        ])
+      );
+    }
+
+    if (proposals.length || quotes.length) {
+      panel.appendChild(
+        el('div', { className: 'portal-card rounded-2xl p-5 space-y-3' }, [
+          el('h2', { className: 'font-display text-base font-bold text-white print-dark-text', text: `Proposals & Quotes (${proposals.length + quotes.length})` }),
+          el('div', null, [
+            ...proposals.map((p) => {
+              const docHref = safeExternalUrl(p.docUrl);
+              return el('div', { className: 'flex flex-wrap items-center justify-between gap-3 py-3 border-b border-slate-800/80 last:border-b-0' }, [
+                el('div', { className: 'space-y-1' }, [
+                  el('div', { className: 'flex flex-wrap items-center gap-2' }, [
+                    brandBadge('lcs', p.business || 'Legacy Computing'),
+                    statusBadge(p.status),
+                  ]),
+                  el('p', { className: 'text-sm font-semibold text-white print-dark-text', text: p.title || 'Project Proposal' }),
+                  el('p', { className: 'text-xs text-slate-400', text: [p.sent ? `Sent ${formatDate(p.sent)}` : formatDate(p.created), p.expires ? `Expires ${formatDate(p.expires)}` : ''].filter(Boolean).join(' · ') }),
+                ]),
+                el('div', { className: 'text-right shrink-0' }, [
+                  Number(String(p.total || 0).replace(/[^0-9.-]/g, '')) > 0
+                    ? el('p', { className: 'font-mono text-sm font-semibold text-slate-200', text: formatMoney(Number(String(p.total || 0).replace(/[^0-9.-]/g, ''))) })
+                    : null,
+                  docHref ? el('a', { href: docHref, target: '_blank', rel: 'noopener noreferrer', className: 'text-xs font-semibold text-cyan-300 hover:text-cyan-200 no-print', text: 'Open Proposal →' }) : null,
+                ]),
+              ]);
+            }),
+            ...quotes.map((q) =>
+              el('div', { className: 'flex flex-wrap items-center justify-between gap-3 py-3 border-b border-slate-800/80 last:border-b-0' }, [
+                el('div', { className: 'space-y-1' }, [
+                  el('div', { className: 'flex flex-wrap items-center gap-2' }, [
+                    brandBadge('lcs', 'Legacy Computing'),
+                    statusBadge(q.status),
+                  ]),
+                  el('p', { className: 'text-sm font-semibold text-white print-dark-text', text: `Quote ${q.number || q.id}` }),
+                  el('p', { className: 'text-xs text-slate-400', text: [formatDate(q.issuedOn || q.created), q.validUntil ? `Valid until ${formatDate(q.validUntil)}` : ''].filter(Boolean).join(' · ') }),
+                ]),
+                el('span', { className: 'font-mono text-sm font-semibold text-slate-200 shrink-0', text: formatMoney(q.total || 0) }),
+              ])
+            ),
+          ]),
+        ])
+      );
+    }
+
+    if (tickets.length) {
+      panel.appendChild(
+        el('div', { className: 'portal-card rounded-2xl p-5 space-y-2' }, [
+          el('h2', { className: 'font-display text-base font-bold text-white print-dark-text', text: `Support Tickets (${tickets.length})` }),
+          el('div', null, tickets.map((t) =>
+            el('div', { className: 'flex flex-wrap items-center justify-between gap-3 py-2.5 border-b border-slate-800/80 last:border-b-0' }, [
+              el('div', null, [
+                el('p', { className: 'text-sm font-semibold text-white print-dark-text', text: t.issue || 'Support Ticket' }),
+                el('p', { className: 'text-xs text-slate-400', text: [formatDate(t.openedOn || t.created), t.priority ? `Priority: ${t.priority}` : ''].filter(Boolean).join(' · ') }),
+              ]),
+              statusBadge(t.status),
+            ])
+          )),
+        ])
+      );
+    }
   }
 
   function renderAcademy() {
@@ -891,6 +1004,12 @@
                 className: 'text-xs text-slate-300 mt-1.5',
                 text: [st.program || 'Private Coaching', st.ageGroup || '', st.coach ? `Coach ${st.coach}` : ''].filter(Boolean).join(' · '),
               }),
+              Number(st.packTotal || 0) > 0
+                ? el('p', {
+                    className: 'text-xs font-semibold text-emerald-300 mt-2',
+                    text: `${st.packName || 'Lesson Pack'}: ${Math.max(0, Number(st.packTotal || 0) - Number(st.packUsed || 0))} of ${st.packTotal} remaining`,
+                  })
+                : null,
             ])
           )
         )
@@ -943,6 +1062,7 @@
       { key: 'all', label: 'All Brands' },
       { key: 'software', label: 'Software & Licenses' },
       { key: 'lba', label: 'Bowling Academy' },
+      { key: 'creations', label: 'Legacy Creations' },
       { key: 'lcs', label: 'Legacy Computing' },
     ];
 

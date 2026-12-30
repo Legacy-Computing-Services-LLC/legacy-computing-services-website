@@ -20,7 +20,7 @@ window.SERA_SITE_DATA = {
     downloads: {
       macArm64: "https://downloads.legacycomputingservices.com/sera/v1.0.22/Sera_1.0.22_aarch64.dmg",
       winSetup: "https://downloads.legacycomputingservices.com/sera/v1.0.22/Sera_1.0.22_x64-setup.exe",
-      winArm64: "",
+      winArm64: "https://downloads.legacycomputingservices.com/sera/v1.0.22/Sera_1.0.22_arm64-setup.exe",
       iosAppStore: "https://apps.apple.com/us/app/id6849968017",
       chromeWebStore: "https://chromewebstore.google.com/detail/kmfenpieacdcijfjlmannldagjkomalc",
       firefoxAmo: "https://addons.mozilla.org/addon/sera-password-manager/",
@@ -28,7 +28,7 @@ window.SERA_SITE_DATA = {
     sha256: {
       macArm64: "0f69f2b9f0658f64aa576a178ef9382bebf2d494536cd88793323be371fece17",
       winSetup: "7ffb73c70bffe225aefc21adde4f6e2bce6298c987eab002446f6d277fbec246",
-      winArm64: "",
+      winArm64: "9ff57b70a762be27e304f06b74906e7461e08155dfc1eabd37b9eba34bdff5b5",
     },
     siteUrl: "https://legacycomputingservices.com/sera/",
     contactEmail: "scott@legacycomputingservices.com",
@@ -413,6 +413,7 @@ window.SERA_SITE_DATA = {
         "Chrome Web Store extension live with one-click install",
         "Firefox Add-ons (AMO) extension live with one-click install",
         "Edge Add-ons registered — waiting on Microsoft company vetting",
+        "Windows on ARM installer live (Surface / Snapdragon PCs)",
       ],
     },
     {
@@ -422,7 +423,7 @@ window.SERA_SITE_DATA = {
       items: [
         "Microsoft Azure Artifact Signing for Windows installers (removes SmartScreen prompt)",
         "Windows 11 & macOS OS-native system Passkey Providers",
-        "Android app & Windows on ARM installer",
+        "Native Android app (Kotlin & Jetpack Compose)",
         "Independent third-party security review",
       ],
     },

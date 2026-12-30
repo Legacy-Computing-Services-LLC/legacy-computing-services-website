@@ -1317,12 +1317,13 @@
         id: "desktop",
         label: "Desktop Apps",
         hint: "Windows 10/11 & macOS 14+ · Direct signed installers",
+        note: "Not sure which Windows download you need? Open Settings → System → About and check System type: choose x64 for Intel & AMD PCs (including Intel/AMD Copilot+ PCs), or ARM64 for Snapdragon Copilot+ PCs.",
         cols: 3,
         cards: [
           {
             key: "winSetup",
             title: "Windows (x64)",
-            subtitle: "Windows 10 / 11 · x64 PCs (.exe)",
+            subtitle: "Most Windows 10 / 11 PCs · Intel & AMD (.exe)",
             buttonLabel: "Download .exe",
             url: isAllowedDownloadUrl(dl.winSetup) ? dl.winSetup : "",
             ver: pVers.winSetup || version,
@@ -1331,7 +1332,7 @@
           {
             key: "winArm64",
             title: "Windows (ARM64)",
-            subtitle: "Surface & Snapdragon PCs (.exe)",
+            subtitle: "Snapdragon Copilot+ PCs & Surface (.exe)",
             buttonLabel: "Download ARM64 .exe",
             url: isAllowedDownloadUrl(dl.winArm64) ? dl.winArm64 : "",
             ver: pVers.winArm64 || version,
@@ -1535,6 +1536,9 @@
       });
 
       section.appendChild(groupGrid);
+      if (group.note) {
+        section.appendChild(el("p", "download-group-note", group.note));
+      }
       grid.appendChild(section);
     });
   }

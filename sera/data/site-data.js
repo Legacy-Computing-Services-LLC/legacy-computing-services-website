@@ -413,7 +413,7 @@ window.SERA_SITE_DATA = {
         "Chrome Web Store extension live with one-click install",
         "Firefox Add-ons (AMO) extension live with one-click install",
         "Edge Add-ons registered — waiting on Microsoft company vetting",
-        "Windows on ARM installer live (Surface / Snapdragon PCs)",
+        "Windows on ARM installer live (Snapdragon Copilot+ & Surface PCs)",
       ],
     },
     {

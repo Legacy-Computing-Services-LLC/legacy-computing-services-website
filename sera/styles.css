@@ -2320,6 +2320,13 @@ button {
   color: var(--text-muted);
 }
 
+.download-group-note {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
 .download-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

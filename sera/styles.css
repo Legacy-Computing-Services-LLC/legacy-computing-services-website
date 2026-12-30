@@ -2430,6 +2430,18 @@ button {
   flex-direction: column;
 }
 
+.pricing-wide-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.pricing-wide-cta-row .pricing-cta {
+  margin-top: 0;
+  width: auto;
+}
+
 .pricing-wide-left .pricing-cta {
   margin-top: 18px;
   align-self: flex-start;

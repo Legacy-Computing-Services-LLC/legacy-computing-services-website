@@ -14,5 +14,8 @@
       "database_name": "legacy-control-center-db",
       "database_id": "78397cd9-4976-4050-8766-e7b28aee99ea"
     }
-  ]
+  ],
+  "vars": {
+    "STRIPE_PRICE_SELF_HOSTED_ANNUAL": "price_1UsPF0DMUSvyZ53571skbIzf"
+  }
 }

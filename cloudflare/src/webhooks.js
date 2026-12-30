@@ -100,6 +100,16 @@ const SKU_CATALOG = {
     downloadUrl: 'https://legacycomputingservices.com/sera/',
     perpetual: false,
   },
+  sera_self_hosted: {
+    sku: 'sera_self_hosted',
+    productName: 'Sera Self-Hosted',
+    brand: 'Sera by Legacy Computing',
+    tier: 'Self-Hosted · Household (up to 5)',
+    seraTier: null,
+    defaultSeats: 5,
+    downloadUrl: 'https://legacycomputingservices.com/sera/self-hosted/download/',
+    perpetual: false,
+  },
   ownledger_personal: {
     sku: 'ownledger_personal',
     productName: 'SignumLedger Personal',
@@ -138,6 +148,7 @@ function mapStripePriceToSku(env, priceId) {
   if (trim(env.STRIPE_PRICE_PERSONAL_ANNUAL) && priceId === trim(env.STRIPE_PRICE_PERSONAL_ANNUAL)) return 'sera_personal';
   if (trim(env.STRIPE_PRICE_FAMILY_ANNUAL) && priceId === trim(env.STRIPE_PRICE_FAMILY_ANNUAL)) return 'sera_family';
   if (trim(env.STRIPE_PRICE_SMB_ANNUAL) && priceId === trim(env.STRIPE_PRICE_SMB_ANNUAL)) return 'sera_smb';
+  if (trim(env.STRIPE_PRICE_SELF_HOSTED_ANNUAL) && priceId === trim(env.STRIPE_PRICE_SELF_HOSTED_ANNUAL)) return 'sera_self_hosted';
   if (trim(env.STRIPE_PRICE_OWNLEDGER_PERSONAL) && priceId === trim(env.STRIPE_PRICE_OWNLEDGER_PERSONAL)) return 'ownledger_personal';
   if (trim(env.STRIPE_PRICE_OWNLEDGER_PRO) && priceId === trim(env.STRIPE_PRICE_OWNLEDGER_PRO)) return 'ownledger_pro';
   if (trim(env.STRIPE_PRICE_SPECULUM_PRO) && priceId === trim(env.STRIPE_PRICE_SPECULUM_PRO)) return 'speculum_pro';
@@ -295,6 +306,11 @@ export async function handleUnifiedStripeWebhook(request, env, jsonResponse) {
       expiresAt = new Date(Date.now() + 365 * 86_400_000).toISOString();
     }
 
+    const downloadUrl =
+      skuKey === 'sera_self_hosted' && obj && obj.id
+        ? `https://legacycomputingservices.com/sera/self-hosted/download/?session_id=${encodeURIComponent(String(obj.id))}`
+        : spec.downloadUrl;
+
     await upsertProductLicense(env.DB, {
       id: recordId,
       customer_email: email,
@@ -309,7 +325,7 @@ export async function handleUnifiedStripeWebhook(request, env, jsonResponse) {
       provider_ref: providerRef,
       amount_cents: Number.isFinite(obj.amount_total) ? Math.round(obj.amount_total) : null,
       currency: currency || 'USD',
-      download_url: spec.downloadUrl,
+      download_url: downloadUrl,
       purchased_at: new Date().toISOString(),
       expires_at: expiresAt,
       notes: '',

@@ -740,18 +740,74 @@
           left.appendChild(el("p", "pricing-explanation", plan.explanation));
         }
 
-        const cta = el("a", "btn btn-secondary pricing-cta", plan.ctaLabel);
-        cta.href = plan.ctaHref || "#staging-updates";
-        if (plan.ctaSelectInterest) {
-          cta.addEventListener("click", () => {
-            const sel = document.getElementById("interest-use");
-            if (sel) {
-              sel.value = plan.ctaSelectInterest;
-              sel.dispatchEvent(new Event("change"));
-            }
+        const ctaRow = el("div", "pricing-wide-cta-row");
+        if (plan.ctaCheckoutEndpoint) {
+          const buyBtn = el("button", "btn btn-primary pricing-cta", plan.ctaLabel);
+          buyBtn.type = "button";
+          const errNote = el("p", "form-error", "");
+          errNote.hidden = true;
+          buyBtn.addEventListener("click", () => {
+            errNote.hidden = true;
+            buyBtn.disabled = true;
+            const origText = buyBtn.textContent;
+            buyBtn.textContent = "Starting checkout…";
+            fetch(plan.ctaCheckoutEndpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: "{}",
+            })
+              .then((res) =>
+                res.json().then((data) => {
+                  if (!res.ok || !data || !data.url) {
+                    throw new Error(
+                      (data && data.error) || "Could not start Stripe checkout."
+                    );
+                  }
+                  window.location.href = data.url;
+                })
+              )
+              .catch((err) => {
+                errNote.textContent =
+                  err && err.message
+                    ? err.message
+                    : "Unable to connect to checkout right now.";
+                errNote.hidden = false;
+                buyBtn.disabled = false;
+                buyBtn.textContent = origText;
+              });
           });
+          ctaRow.appendChild(buyBtn);
+
+          if (plan.ctaSecondaryLabel) {
+            const ask = el("a", "btn btn-secondary pricing-cta", plan.ctaSecondaryLabel);
+            ask.href = plan.ctaHref || "#staging-updates";
+            if (plan.ctaSelectInterest) {
+              ask.addEventListener("click", () => {
+                const sel = document.getElementById("interest-use");
+                if (sel) {
+                  sel.value = plan.ctaSelectInterest;
+                  sel.dispatchEvent(new Event("change"));
+                }
+              });
+            }
+            ctaRow.appendChild(ask);
+          }
+          left.appendChild(ctaRow);
+          left.appendChild(errNote);
+        } else {
+          const cta = el("a", "btn btn-secondary pricing-cta", plan.ctaLabel);
+          cta.href = plan.ctaHref || "#staging-updates";
+          if (plan.ctaSelectInterest) {
+            cta.addEventListener("click", () => {
+              const sel = document.getElementById("interest-use");
+              if (sel) {
+                sel.value = plan.ctaSelectInterest;
+                sel.dispatchEvent(new Event("change"));
+              }
+            });
+          }
+          left.appendChild(cta);
         }
-        left.appendChild(cta);
 
         const right = el("div", "pricing-wide-right");
         if (plan.featuresTitle) {

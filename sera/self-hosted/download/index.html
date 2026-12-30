@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download SERA Self-Hosted Kit | Legacy Computing Services LLC</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0B132B" />
+  <meta name="referrer" content="no-referrer" />
+
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../../styles.css?v=7" />
+  <style>
+    .dl-card {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 36px 34px;
+      border-radius: 20px;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: linear-gradient(
+        180deg,
+        rgba(19, 29, 54, 0.88) 0%,
+        rgba(11, 19, 43, 0.82) 100%
+      );
+    }
+    .dl-title {
+      font-family: var(--font-display, "Cinzel", Georgia, serif);
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      margin: 8px 0 12px;
+      color: var(--text-primary, #f8fafc);
+    }
+    .dl-copy {
+      color: var(--text-secondary, #cbd5e1);
+      font-size: 0.96rem;
+      line-height: 1.65;
+      margin: 0 0 18px;
+    }
+    .dl-hash {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 0.74rem;
+      word-break: break-all;
+      color: var(--text-muted, #94a3b8);
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(6, 11, 23, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      margin: 14px 0 0;
+    }
+    .dl-steps {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      color: var(--text-secondary, #cbd5e1);
+      font-size: 0.9rem;
+      line-height: 1.68;
+    }
+    .dl-steps ol {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+    .dl-steps li {
+      margin-bottom: 6px;
+    }
+    .dl-error {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      background: rgba(136, 19, 55, 0.22);
+      color: #fecdd3;
+      font-size: 0.9rem;
+      margin-top: 14px;
+    }
+    @media (max-width: 640px) {
+      .dl-card { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../#hero" aria-label="SERA home">
+        <img src="../../assets/sera-logo.png" alt="SERA Shield Emblem" width="38" height="38" class="brand-logo" />
+        <span class="brand-wordmark">
+          <span class="brand-name">SERA</span>
+          <span class="brand-sub">Legacy Computing</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <span class="staging-tag">Self-Hosted</span>
+        <a href="../../#pricing" class="btn btn-secondary btn-sm">Back to SERA</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section-band band-navy" style="min-height: 70vh; padding: 72px 0;">
+    <div class="container">
+      <div class="dl-card surface">
+        <p class="eyebrow">SERA Self-Hosted · Household License</p>
+        <h1 class="dl-title" id="dl-heading">Verifying your order…</h1>
+        <p class="dl-copy" id="dl-status">
+          Hang tight while we confirm your Stripe payment and prepare your private download.
+        </p>
+
+        <div id="dl-ready" hidden>
+          <a id="dl-btn" class="btn btn-primary" href="#" rel="noopener noreferrer">
+            Download Self-Hosted Kit (.zip)
+          </a>
+          <p class="dl-hash" id="dl-hash"></p>
+
+          <div class="dl-steps">
+            <strong style="color: #f8fafc;">Quick Start (10–15 minutes)</strong>
+            <ol>
+              <li>Unzip the package and open <code>INSTALL.md</code>.</li>
+              <li>Create your own Supabase Cloud project (or Docker home-lab instance) and run <code>supabase/schema.sql</code>.</li>
+              <li>Launch SERA Desktop and click <strong>Self-Hosting? Custom Server Settings</strong> on the sign-in screen (or use <strong>Server Settings</strong> in Chrome/Firefox).</li>
+            </ol>
+            <p style="margin: 14px 0 0; font-size: 0.84rem; color: #94a3b8;">
+              Bookmark this page or keep your Stripe receipt email. Need help or extra non-commercial household seats? Email
+              <a href="mailto:scott@legacycomputingservices.com" style="color: #22d3ee; text-decoration: underline;">scott@legacycomputingservices.com</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="dl-error" id="dl-error" hidden></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      var API_BASE = "https://sera-self-hosted-api.legacycomputing.workers.dev";
+      var params = new URLSearchParams(window.location.search);
+      var sessionId = (params.get("session_id") || "").trim();
+
+      var heading = document.getElementById("dl-heading");
+      var statusEl = document.getElementById("dl-status");
+      var readyEl = document.getElementById("dl-ready");
+      var errorEl = document.getElementById("dl-error");
+      var btnEl = document.getElementById("dl-btn");
+      var hashEl = document.getElementById("dl-hash");
+
+      function showError(msg) {
+        heading.textContent = "Unable to verify download";
+        statusEl.textContent =
+          "If you just completed checkout, refresh this page in a few seconds or email scott@legacycomputingservices.com with your receipt.";
+        errorEl.textContent = msg;
+        errorEl.hidden = false;
+      }
+
+      if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(sessionId)) {
+        showError("Missing or invalid checkout session link.");
+        return;
+      }
+
+      fetch(API_BASE + "/verify?session_id=" + encodeURIComponent(sessionId), {
+        method: "GET",
+        cache: "no-store"
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            if (!res.ok || !data.ok) {
+              throw new Error((data && data.error) || "Payment verification failed.");
+            }
+            return data;
+          });
+        })
+        .then(function (data) {
+          heading.textContent = "Thank you — your kit is ready.";
+          statusEl.textContent = data.customerEmail
+            ? "Verified active license for " + data.customerEmail + " (v" + data.kitVersion + ")."
+            : "Verified active SERA Self-Hosted license (v" + data.kitVersion + ").";
+          btnEl.setAttribute(
+            "href",
+            API_BASE + "/download?session_id=" + encodeURIComponent(sessionId)
+          );
+          btnEl.textContent = "Download " + data.fileName;
+          if (data.sha256) {
+            hashEl.textContent = "SHA-256: " + data.sha256;
+          } else {
+            hashEl.hidden = true;
+          }
+          readyEl.hidden = false;
+        })
+        .catch(function (err) {
+          showError(err && err.message ? err.message : "Verification request failed.");
+        });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "sera-self-hosted-api",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-11",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "r2_buckets": [
+    {
+      "binding": "PRIVATE_KIT",
+      "bucket_name": "sera-self-hosted-private"
+    }
+  ],
+  "vars": {
+    "STRIPE_PRICE_ID": "price_1UsPF0DMUSvyZ53571skbIzf",
+    "KIT_OBJECT_KEY": "SERA-Self-Hosted-Kit-v1.0.22.zip",
+    "KIT_VERSION": "1.0.22",
+    "KIT_SHA256": "e196d2a0eef373010e36d6cb9f153a508525b8b323ecc418df1a2646302770e0",
+    "DOWNLOAD_PAGE_URL": "https://legacycomputingservices.com/sera/self-hosted/download/",
+    "CANCEL_URL": "https://legacycomputingservices.com/sera/#pricing"
+  }
+}

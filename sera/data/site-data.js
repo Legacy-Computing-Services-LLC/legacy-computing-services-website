@@ -311,8 +311,10 @@ window.SERA_SITE_DATA = {
       ],
       licenseTerms:
         "SERA's apps, schema, migration scripts, and self-hosting kit are proprietary software owned by Legacy Computing Services LLC. Your license covers personal, household use on your own server only—no redistribution, resale, commercial hosting, or republishing to any app store or marketplace. The 5-seat limit defines your non-commercial household license—not your server capacity. Have more than 5 people in your household? Email us—we can add extra seats to your household license without pushing you onto a business plan.",
-      ctaLabel: "Ask About Self-Hosting",
+      ctaLabel: "Buy Self-Hosted ($80/yr)",
       ctaHref: "#staging-updates",
+      ctaCheckoutEndpoint: "https://sera-self-hosted-api.legacycomputing.workers.dev/checkout",
+      ctaSecondaryLabel: "Ask a Question",
       ctaSelectInterest: "Self-Hosting",
     },
   ],

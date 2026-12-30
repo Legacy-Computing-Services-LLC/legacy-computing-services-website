@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var ENABLED = true;
+  var ENABLED = false;
   var STORAGE_KEY = 'lcs-moving-notice-dismissed-v1';
 
   if (!ENABLED) return;

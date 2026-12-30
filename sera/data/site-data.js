@@ -13,13 +13,13 @@ window.SERA_SITE_DATA = {
     companyName: "Legacy Computing Services LLC",
     companyUrl: "https://legacycomputingservices.com",
     companyLocation: "Bel Air, Maryland",
-    buildVersion: "1.0.19",
+    buildVersion: "1.0.22",
     stagingMode: false,
     stagingLabel: "Live Release",
     releaseManifestUrl: "https://downloads.legacycomputingservices.com/sera/manifest.json",
     downloads: {
-      macArm64: "https://downloads.legacycomputingservices.com/sera/v1.0.19/Sera_1.0.19_aarch64.dmg",
-      winSetup: "https://downloads.legacycomputingservices.com/sera/v1.0.19/Sera_1.0.19_x64-setup.exe",
+      macArm64: "https://downloads.legacycomputingservices.com/sera/v1.0.22/Sera_1.0.22_aarch64.dmg",
+      winSetup: "https://downloads.legacycomputingservices.com/sera/v1.0.22/Sera_1.0.22_x64-setup.exe",
       winArm64: "",
       iosAppStore: "https://apps.apple.com/us/app/id6849968017",
       chromeWebStore: "https://chromewebstore.google.com/detail/kmfenpieacdcijfjlmannldagjkomalc",
@@ -266,7 +266,7 @@ window.SERA_SITE_DATA = {
   PLATFORMS: [
     {
       name: "Windows & Mac Desktop",
-      status: "Live · v1.0.19",
+      status: "Live · v1.0.22",
       statusKind: "built",
       target: "Windows 10/11 & macOS (All Apple Silicon Macs)",
       summary:
@@ -297,7 +297,7 @@ window.SERA_SITE_DATA = {
       statusKind: "built",
       target: "macOS Safari",
       summary:
-        "Signed, notarized, and included inside the macOS v1.0.19 installer. No separate download needed.",
+        "Signed, notarized, and included inside the macOS v1.0.22 installer. No separate download needed.",
       highlight: "",
     },
     {
@@ -335,7 +335,7 @@ window.SERA_SITE_DATA = {
       label: "Completed · Desktop & Core Vault",
       state: "complete",
       items: [
-        "Windows & notarized macOS Desktop apps (v1.0.19) with Windows Hello & Touch ID",
+        "Windows & notarized macOS Desktop apps (v1.0.22) with Windows Hello & Touch ID",
         "Bundled macOS Safari extension + automatic Chrome/Firefox desktop unlock",
         "Live Stripe billing ($20 / $40 / $60 per user/yr), MD sales tax & self-serve Billing Portal",
         "SMB Admin Center, Role Guide, Security Policies, Audit Log & Offboarding Checklist",

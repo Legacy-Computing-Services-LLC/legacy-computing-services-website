@@ -2383,6 +2383,52 @@ button {
   color: var(--text-muted);
 }
 
+.download-sha-box {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: rgba(7, 13, 29, 0.55);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-xs);
+}
+
+.download-sha-box .download-sha {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  word-break: break-all;
+}
+
+.download-sha-copy {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-surface);
+  color: var(--accent-cyan-bright);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.download-sha-copy:hover {
+  background: var(--accent-cyan-soft);
+  border-color: rgba(34, 211, 238, 0.5);
+}
+
+.download-sha-copy:focus-visible {
+  outline: 2px solid var(--accent-cyan-bright);
+  outline-offset: 2px;
+}
+
 /* ==========================================================================
    Simple Yearly Pricing (#pricing)
    ========================================================================== */

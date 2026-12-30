@@ -1290,7 +1290,7 @@
     const footerVer = document.getElementById("footer-version");
     if (!grid) return;
 
-    const version = String((release && release.version) || SITE_CONFIG.buildVersion || "1.0.19");
+    const version = String((release && release.version) || SITE_CONFIG.buildVersion || "1.0.22");
     const dl = (release && release.downloads) || {};
     const siteDl = SITE_CONFIG.downloads || {};
     const pVers = (release && release.platformVersions) || {};
@@ -1409,9 +1409,33 @@
       }
 
       if (c.sha) {
+        const shaWrap = el("div", "download-sha-box");
         const shaEl = el("p", "download-sha mono", `SHA-256: ${String(c.sha)}`);
         shaEl.style.wordBreak = "break-all";
-        foot.appendChild(shaEl);
+        const copyBtn = el("button", "download-sha-copy mono", "Copy");
+        copyBtn.type = "button";
+        copyBtn.setAttribute("aria-label", `Copy SHA-256 checksum for ${c.title}`);
+        copyBtn.addEventListener("click", () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            void navigator.clipboard
+              .writeText(String(c.sha))
+              .then(() => {
+                copyBtn.textContent = "Copied";
+                window.setTimeout(() => {
+                  copyBtn.textContent = "Copy";
+                }, 1600);
+              })
+              .catch(() => {
+                copyBtn.textContent = "Failed";
+                window.setTimeout(() => {
+                  copyBtn.textContent = "Copy";
+                }, 1600);
+              });
+          }
+        });
+        shaWrap.appendChild(shaEl);
+        shaWrap.appendChild(copyBtn);
+        foot.appendChild(shaWrap);
       } else if (c.metaNote) {
         foot.appendChild(el("p", "download-sha mono", c.metaNote));
       } else if (!c.url) {
@@ -1425,10 +1449,10 @@
 
   function initLiveDownloads() {
     const fallback = {
-      version: SITE_CONFIG.buildVersion || "1.0.19",
+      version: SITE_CONFIG.buildVersion || "1.0.22",
       downloads: SITE_CONFIG.downloads || {},
       platformVersions: {},
-      sha256: {},
+      sha256: SITE_CONFIG.sha256 || {},
     };
     renderDownloadCards(fallback);
 
@@ -1439,7 +1463,13 @@
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data && typeof data === "object" && data.downloads) {
-          renderDownloadCards(data);
+          renderDownloadCards({
+            ...data,
+            sha256: {
+              ...(SITE_CONFIG.sha256 || {}),
+              ...(data.sha256 && typeof data.sha256 === "object" ? data.sha256 : {}),
+            },
+          });
         }
       })
       .catch(() => {

@@ -25,6 +25,11 @@ window.SERA_SITE_DATA = {
       chromeWebStore: "https://chromewebstore.google.com/detail/kmfenpieacdcijfjlmannldagjkomalc",
       firefoxAmo: "https://addons.mozilla.org/addon/sera-password-manager/",
     },
+    sha256: {
+      macArm64: "0f69f2b9f0658f64aa576a178ef9382bebf2d494536cd88793323be371fece17",
+      winSetup: "7ffb73c70bffe225aefc21adde4f6e2bce6298c987eab002446f6d277fbec246",
+      winArm64: "",
+    },
     siteUrl: "https://legacycomputingservices.com/sera/",
     contactEmail: "scott@legacycomputingservices.com",
     /** Leave blank while in development; populate with live vault URL at launch. */

@@ -2512,6 +2512,35 @@ button {
 /* ==========================================================================
    Simple Yearly Pricing (#pricing)
    ========================================================================== */
+.pricing-stance {
+  max-width: 680px;
+  margin: -16px auto 40px;
+  padding: 26px 8px 0;
+  text-align: center;
+  border-top: 1px solid var(--line-subtle);
+}
+
+.pricing-stance-headline {
+  margin: 0 0 8px;
+  font-size: clamp(1.08rem, 1.8vw, 1.24rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.pricing-stance-body {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.pricing-stance-body strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

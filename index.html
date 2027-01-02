@@ -487,6 +487,146 @@
         display: none;
       }
     }
+
+    /* =====================================================================
+       SignumDesk Palette — Warm Charcoal, Matte Slate, Teal & Warm Brass
+       (Replaces cold cyber blue/silver accents across the LCS homepage)
+       ===================================================================== */
+    :root {
+      --sd-bg: #23252a;
+      --sd-bg-soft: #1d1f23;
+      --sd-surface: #2a2d33;
+      --sd-surface-hover: #32363e;
+      --sd-border: rgba(242, 239, 233, 0.11);
+      --sd-border-strong: rgba(242, 239, 233, 0.20);
+      --sd-text: #f2efe9;
+      --sd-text-sub: #cbc8c0;
+      --sd-text-muted: #9a9da8;
+      --sd-accent: #3fa99b;
+      --sd-accent-hover: #4eb9ab;
+      --sd-accent-soft: rgba(63, 169, 155, 0.16);
+      --sd-accent-ink: #101917;
+      --sd-brass: #dfa456;
+    }
+
+    body {
+      background-color: var(--sd-bg) !important;
+      color: var(--sd-text) !important;
+    }
+
+    /* Hero backdrop: calm warm charcoal gradient instead of cold cyber blue grid */
+    .bg-cyber-matrix {
+      background-color: var(--sd-bg) !important;
+      background-image:
+        radial-gradient(ellipse 65% 55% at 78% 20%, rgba(63, 169, 155, 0.14), transparent 60%),
+        radial-gradient(ellipse 50% 45% at 15% 85%, rgba(223, 164, 86, 0.08), transparent 60%) !important;
+    }
+
+    /* Header & alternate section surfaces */
+    header {
+      background-color: rgba(29, 31, 35, 0.92) !important;
+      border-color: var(--sd-border) !important;
+    }
+    [class*="bg-[#09101A]" i],
+    [class*="bg-[#0A111C]" i],
+    [class*="bg-[#0B131E]" i],
+    [class*="bg-[#0B1018]" i],
+    [class*="bg-[#080D14]" i] {
+      background-color: var(--sd-bg-soft) !important;
+    }
+    [class*="bg-[#0E1726]" i],
+    [class*="bg-[#0F1825]" i],
+    [class*="bg-[#111B29]" i],
+    [class*="bg-[#131E2D]" i] {
+      background-color: var(--sd-surface) !important;
+    }
+    [class*="hover:bg-[#182538]" i]:hover {
+      background-color: var(--sd-surface-hover) !important;
+    }
+
+    /* Cards & panels: matte slate with soft warm borders */
+    .cyber-panel {
+      background: linear-gradient(165deg, rgba(44, 48, 55, 0.96), rgba(34, 37, 42, 0.98)) !important;
+      border-color: var(--sd-border) !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(242, 239, 233, 0.05) !important;
+    }
+    .cyber-panel-hover:hover {
+      border-color: rgba(63, 169, 155, 0.45) !important;
+      box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.45) !important;
+    }
+    .shadow-cyber-cyan {
+      box-shadow: 0 10px 26px -10px rgba(63, 169, 155, 0.42) !important;
+    }
+
+    /* Warm neutral borders */
+    [class*="border-slate-800"],
+    [class*="border-slate-700"],
+    [class*="border-slate-600"],
+    [class*="border-slate-500"] {
+      border-color: var(--sd-border) !important;
+    }
+
+    /* Warm cream/stone typography */
+    .text-white { color: var(--sd-text) !important; }
+    .text-slate-100,
+    .text-slate-200 { color: #e4e1d9 !important; }
+    .text-slate-300 { color: var(--sd-text-sub) !important; }
+    .text-slate-400,
+    .text-slate-500 { color: var(--sd-text-muted) !important; }
+
+    /* Teal accent replacing cyber-blue / cyan / sky */
+    .text-cyan-300,
+    .text-cyan-400,
+    .text-sky-300,
+    .text-sky-400,
+    [class*="text-sky-300/"] {
+      color: var(--sd-accent) !important;
+    }
+    [class*="hover:text-cyan-300"]:hover,
+    [class*="hover:text-sky-300"]:hover,
+    [class*="hover:text-cyan-400"]:hover {
+      color: var(--sd-accent-hover) !important;
+    }
+    [class*="bg-[#18A2D6]" i] {
+      background-color: var(--sd-accent) !important;
+      color: var(--sd-accent-ink) !important;
+    }
+    [class*="bg-[#18A2D6]" i]:hover,
+    [class*="hover:bg-sky-400"]:hover {
+      background-color: var(--sd-accent-hover) !important;
+    }
+    [class*="bg-sky-500/15"],
+    [class*="bg-cyan-500/15"] {
+      background-color: var(--sd-accent-soft) !important;
+    }
+    [class*="border-cyan-500/"],
+    [class*="border-sky-400/"],
+    [class*="border-sky-500/"] {
+      border-color: rgba(63, 169, 155, 0.35) !important;
+    }
+
+    /* Headline gradient: SignumDesk teal to warm brass-cream */
+    h1 .bg-clip-text {
+      background-image: linear-gradient(95deg, #3fa99b 0%, #6ac2b5 58%, #dfa456 100%) !important;
+    }
+
+    /* Chat teaser matching SignumDesk surface & teal border */
+    .lcs-chat-teaser {
+      background: var(--sd-surface) !important;
+      border-color: rgba(63, 169, 155, 0.45) !important;
+      color: var(--sd-text) !important;
+    }
+    .lcs-chat-teaser::after {
+      background: var(--sd-surface) !important;
+      border-right-color: rgba(63, 169, 155, 0.45) !important;
+      border-bottom-color: rgba(63, 169, 155, 0.45) !important;
+    }
+
+    /* Soften the bright cyan shield aura slightly so it blends into warm charcoal */
+    .hero-shield-aura-glow {
+      opacity: 0.45 !important;
+      filter: hue-rotate(-14deg) saturate(0.7) !important;
+    }
   </style>
   <!-- Meta Pixel Code -->
   <script>

@@ -31,7 +31,7 @@
     const month = now.getMonth() + 1; // 1–12
     const day = now.getDate();        // 1–31
     if (month === 12 && day >= 1 && day <= 25) return 'santa';
-    if ((month === 12 && day >= 26) || (month === 1 && day <= 2)) return 'newyear';
+    if ((month === 12 && day >= 26) || (month === 1 && day <= 1)) return 'newyear';
     return 'off';
   }
 
